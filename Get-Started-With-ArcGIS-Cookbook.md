@@ -24,7 +24,7 @@ Note: If you don't define a CA-cert, this tool will generate a self-signed cert 
 ## On Windows
 
 1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
-2. Download the [10.3.1 cookbook](http://esriarcgisserverrepository.s3.amazonaws.com/10.3.1/cookbooks/arcgis-1.1.0-cookbooks.zip) to your machine.
+2. Download the [10.3.1 cookbook](http://esriarcgisserverrepository.s3.amazonaws.com/10.3.1/cookbooks/arcgis-1.1.1-cookbooks.zip) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
 4. Edit c:\chef\node-windows.json file.
     + If the property does not exist in the node.json file, the script will take a default value.
@@ -37,7 +37,7 @@ Note: If you don't define a CA-cert, this tool will generate a self-signed cert 
 ## On Linux
 
 1. Install [Linux Chef Client](https://www.chef.io/chef/install/).
-2. Download the [10.3.1 cookbook](http://esriarcgisserverrepository.s3.amazonaws.com/10.3.1/cookbooks/arcgis-1.1.0-cookbooks.tar.gz) to your machine.
+2. Download the [10.3.1 cookbook](http://esriarcgisserverrepository.s3.amazonaws.com/10.3.1/cookbooks/arcgis-1.1.1-cookbooks.tar.gz) to your machine.
 3. Untar the gz file. The final folder structure should be .../chef/cookbooks/arcgis; .../chef/coobooks/tomcat; etc.
 4. Edit .../chef/node-linux.json file.
     + If the property does not exist in the node.json file, the script will take a default value.
