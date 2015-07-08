@@ -52,4 +52,4 @@ As the super user, run
 + Windows: Windows 7, Windows 8 and 8.1, Windows 2008 and 2008 R2 Server, Windows 2012 and 2012 R2 Server
 + Linux: Ubuntu 14.04 LTS (Amazon AWS), Rhel 6.5, RHEL 7
  
-Copyright Â© Esri 2015
+Copyright © Esri 2015
