@@ -1,0 +1,55 @@
+# Deploy a full stack ArcGIS for Server Web GIS on a single machine.
+
+The ArcGIS cookbook will:
+
+1. Install ArcGIS Server, authorize it, create site and enable https in Server Admin.
+1. Install IIS on Windows or Tomcat and Java on Linux if not installed.
+1. Import the CA-certificate if it's defined, or generate a self-signed certificate for the web server.
+1. Install and configure WA for ArcGIS Server.
+1. Install Portal for ArcGIS and authorize it. Create Initial Administrative Account.
+1. Install and configure WA for Portal for ArcGIS.
+1. Install Data Store and register it with ArcGIS Server.
+1. Federate ArcGIS Server with Portal. Set it as the hosted Server.
+
+## Pre-requisite:
+
+Before setting up the deployment, you'll need to have obtained:
+* Setups for Esri software
+* Esri authorization files
+* A Domain name for your Web site
+* CA-cert issued to your Domain
+
+Note: If you don't define a CA-cert, this tool will generate a self-signed cert and deploy it. This is just for testing purpose. Self-signed Cert is not supported by Portal for ArcGIS.
+
+## On Windows
+
+1. Install Windows Chef Client.
+2. Download the 10.3.1 cookbook to your machine.
+3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
+4. Edit c:\chef\node-windows.json file.
+    + If the property does not exist in the node.json file, the script will take a default value.
+    + If you remove the entry for IIS certificate, the script will generate a self-sign Cert for you.
+    + If you remove the domain_name, the script will just use the FQDN of the machine.
+5. Start a command line windows as administrator and run
+
+```"chef-solo -j C:\chef\node-windows.json"```
+
+## On Linux
+
+1. Install Linux Chef Client.
+2. Download the 10.3.1 cookbook to your machine.
+3. Untar the gz file. The final folder structure should be .../chef/cookbooks/arcgis; .../chef/coobooks/tomcat; etc.
+4. Edit .../chef/node-linux.json file.
+    + If the property does not exist in the node.json file, the script will take a default value.
+    + If you remove the entry for keystore certifcates in tomcat session, the script will generate a self-sign Cert for you.
+    + If you remove the domain_name, the script will just use the FQDN of the machine.
+As the super user, run
+
+```"chef-solo -j .../chef/node-linux.json"```
+
+## Supported Platforms
+
++ Windows: Windows 7, Windows 8 and 8.1, Windows 2008 and 2008 R2 Server, Windows 2012 and 2012 R2 Server
++ Linux: Ubuntu 14.04 LTS (Amazon AWS), Rhel 6.5, RHEL 7
+ 
+Copyright Â© Esri 2015
