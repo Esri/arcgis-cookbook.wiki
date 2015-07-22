@@ -53,6 +53,8 @@ As the super user, run
 + Linux: Ubuntu 14.04 LTS (Amazon AWS), Rhel 6.5, RHEL 7
 + Support Non-English OS.
 
-Note: Currently this cookbook supports ArcGIS 10.3.1. It doesn't support upgrading from previous versions of ArcGIS software yet. For disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .Net Framework, etc.
+Note: 
++ Currently this cookbook supports ArcGIS 10.3.1. It doesn't support upgrading from previous versions of ArcGIS software yet. 
++ For disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .Net Framework, etc.
 
 Copyright © Esri 2015
