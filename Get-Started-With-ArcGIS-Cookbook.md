@@ -21,8 +21,8 @@ Before setting up the deployment, you'll need to have obtained:
 
 Note: If you don't define a CA-cert, this tool will generate a self-signed cert and deploy it. This is just for testing purpose. Self-signed Cert is not supported by Portal for ArcGIS.
 
-* On Linux, your machine needs to allow running sudo to execute command without password. 
-On some Linux distribution, sudo is configured to require a tty as a default configuration. This is usually set in <b>/etc/sudoers</b> with the entry of "<b>Defaults requiretty</b>". 
+<p> * On Linux, your machine needs to allow running sudo to execute command without password. </p>
+<p> On some Linux distribution, sudo is configured to require a tty as a default configuration. This is usually set in <b>/etc/sudoers</b> with the entry of "<b>Defaults requiretty</b>". </p>
 You can either change the entry to "<b>Defaults !requiretty</b>" in the /etc/sudoers file or change this configuration for certain user, group or command. 
 RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
 
