@@ -21,6 +21,8 @@ Before setting up the deployment, you'll need to have obtained:
 
 Note: If you don't define a CA-cert, this tool will generate a self-signed cert and deploy it. This is just for testing purpose. Self-signed Cert is not supported by Portal for ArcGIS.
 
+* On Linux, your machine needs to allow running sudo to execute command without password. On some Linux distribution, sudo is configured to require a tty as a default configuration. This is usually set in /etc/sudoers with the entry of "Defaults requiretty". You can either change the entry to "Defaults !requiretty" in the /etc/sudoers file or change this configuration for certain user, group or command. RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
+
 ## On Windows
 
 1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
