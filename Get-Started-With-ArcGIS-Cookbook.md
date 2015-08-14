@@ -24,7 +24,7 @@ Note: If you don't define a CA-cert, this tool will generate a self-signed cert 
 <p> * On Linux, your machine needs to allow running sudo to execute command without password. </p>
 <p> On some Linux distribution, sudo is configured to require a tty as a default configuration. This is usually set in <b>/etc/sudoers</b> with the entry of "<b>Defaults requiretty</b>". </p>
 <p>You can either change the entry to "<b>Defaults !requiretty</b>" in the /etc/sudoers file or change this configuration for certain user, group or command. </p>
-<p>RedHat will remove this default setting, as mentioned in [https://bugzilla.redhat.com/show_bug.cgi?id=1020147](https://bugzilla.redhat.com/show_bug.cgi?id=1020147). </p>
+RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
 
 ## On Windows
 
