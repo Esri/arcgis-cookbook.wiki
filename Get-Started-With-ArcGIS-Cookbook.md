@@ -38,14 +38,14 @@ Note: If you don't define a CA-cert, this tool will generate a self-signed cert 
 
 1. Install [Linux Chef Client](https://www.chef.io/chef/install/).
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
-3. Untar the gz file. The final folder structure should be .../chef/cookbooks/arcgis; .../chef/coobooks/tomcat; etc.
-4. Edit .../chef/node-linux.json file.
+3. Unzip and untar the gz file to /var/chef folder. The final folder structure should be /var/chef/cookbooks/arcgis; /var/chef/coobooks/tomcat; etc.
+4. Edit /var/chef/node-rhel.json or /var/chef/node-linux file.
     + If the property does not exist in the node.json file, the script will take a default value.
     + If you remove the entry for keystore certifcates in tomcat session, the script will generate a self-sign Cert for you.
     + If you remove the domain_name, the script will just use the FQDN of the machine.
 As the super user, run
 
-```"chef-solo -j .../chef/node-linux.json"```
+```"chef-solo -j /var/chef/node-linux.json"```
 
 ## Supported Platforms
 
