@@ -46,6 +46,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
     + If the property does not exist in the node.json file, the script will take a default value.
     + If you remove the entry for keystore certifcates in tomcat session, the script will generate a self-sign Cert for you.
     + If you remove the domain_name, the script will just use the FQDN of the machine.
+    + For the install_dir, give the location without the subfolder. For example, use "/data/work" instead of "/data/work/arcgis/server".
 As the super user, run
 
 ```"chef-solo -j /var/chef/node-linux.json"```
