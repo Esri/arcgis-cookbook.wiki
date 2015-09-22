@@ -28,7 +28,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
-3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
+3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\node-windows.json file.
     + If the property does not exist in the node.json file, the script will take a default value.
     + If you remove the entry for IIS certificate, the script will generate a self-sign Cert for you.
@@ -41,7 +41,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 1. Install [Linux Chef Client](https://www.chef.io/chef/install/).
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
-3. Unzip and untar the gz file to /var/chef folder. The final folder structure should be /var/chef/cookbooks/arcgis; /var/chef/coobooks/tomcat; etc.
+3. Unzip and untar the gz file to /var/chef folder. The final folder structure should be /var/chef/cookbooks/arcgis; /var/chef/cookbooks/tomcat; etc.
 4. Edit /var/chef/node-rhel.json or /var/chef/node-linux file.
     + If the property does not exist in the node.json file, the script will take a default value.
     + If you remove the entry for keystore certifcates in tomcat session, the script will generate a self-sign Cert for you.
