@@ -29,7 +29,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 1. Install [Windows Chef Client](https://www.chef.io/chef/install/). Use Chef-Client v12.4 or older. (ArcGIS cookbook was not tested with new  Chef-Client v12.5).
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
-4. Edit c:\chef\node-windows.json file.
+4. Edit c:\chef\webgis-windows.json file.
     + If the property does not exist in the node.json file, the script will take a default value.
     + If you remove the entry for IIS certificate, the script will generate a self-sign Cert for you.
     + If you remove the domain_name, the script will just use the FQDN of the machine.
