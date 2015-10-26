@@ -35,7 +35,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
     + If you remove the domain_name, the script will just use the FQDN of the machine.
 5. Start a command line windows as administrator and run
 
-```"chef-solo -j C:\chef\node-windows.json"```
+```"chef-solo -j C:\chef\webgis-windows.json"```
 
 ## On Linux
 
