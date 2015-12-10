@@ -26,7 +26,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 ## On Windows
 
-1. Install [Windows Chef Client](https://www.chef.io/chef/install/). Use Chef-Client v12.4 or older. (ArcGIS cookbook was not tested with new  Chef-Client v12.5).
+1. Install Windows Chef Client 12.5.1 from \\\\esri.com\\software\\Desktop\\DesktopA-L\\ChefClient. 
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\webgis-windows.json file.
