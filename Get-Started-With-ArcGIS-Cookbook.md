@@ -8,8 +8,8 @@ The ArcGIS cookbook will:
 1. Install and configure WA for ArcGIS Server.
 1. Install Portal for ArcGIS and authorize it. Create Initial Administrative Account.
 1. Install and configure WA for Portal for ArcGIS.
-1. Install Data Store and register it with ArcGIS Server.
-1. Federate ArcGIS Server with Portal. Set it as the hosted Server.
+1. Install ArcGIS Data Store and register it with ArcGIS Server.
+1. Federate ArcGIS Server with Portal. Set it as the hosting Server.
 
 ## Prerequisites:
 
@@ -17,11 +17,11 @@ Before setting up the deployment, you'll need to have obtained:
 * Setups for Esri software
 * Esri authorization files
 * A domain name for your web site
-* SSL certificate issued by certification authority for the domain (Note: If you don't define a CA-cert, this tool will generate use a self-signed certificate for testing purposes. A self-signed certificates are not supported by Portal for ArcGIS.)
+* SSL certificate issued by certification authority for the domain (Note: If you don't define a CA-cert, this tool will generate and use a self-signed certificate for testing purposes. Self-signed certificates are not supported by Portal for ArcGIS.)
 
 <p> If you are running Linux, your machine needs to allow running sudo to execute commands without a password. </p>
 <p> On some Linux distributions, sudo is configured to require a tty as a default configuration. This is usually set in <b>/etc/sudoers</b> with the entry of "<b>Defaults requiretty</b>". </p>
-<p>You can either change the entry to "<b>Defaults !requiretty</b>" in the /etc/sudoers file or change this configuration for certain user, group or command. </p>
+<p>You can either change the entry to "<b>Defaults !requiretty</b>" in the /etc/sudoers file or change this configuration for certain users, groups or commands. </p>
 RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
 
 ## On Windows
@@ -44,7 +44,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 3. Unzip and untar the gz file to the /var/chef folder. The final folder structure should be /var/chef/cookbooks/arcgis; /var/chef/cookbooks/tomcat; etc.
 4. Edit /var/chef/roles/node-rhel.json file.
     + If an attribute value is not specified in the *.json file, chef uses the default value for the attribute.
-    + If SSL certificate for tomcat is not specified, chef generates and uses a self-signed certificate.
+    + If SSL certificate for Tomcat is not specified, chef generates and uses a self-signed certificate.
     + If node['arcgis']['server']['domain_name'] or node['arcgis']['portal']['domain_name'] attributes are not specified,   the FQDN of the machine is used.
     + For the 'install_dir' attribute, specify the installation directory without the subfolder. For example, use "/data/work" instead of "/data/work/arcgis/server".
 5. As the super user, run
