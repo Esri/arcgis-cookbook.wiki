@@ -34,7 +34,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
     + If SSL certificate for IIS is not specified by node['arcgis']['iis']['keystore_file'] attribute, chef generates and uses a self-signed certificate.
     + If node['arcgis']['server']['domain_name'] or node['arcgis']['portal']['domain_name'] attributes are not specified,   the FQDN of the machine is used.
 5. Start a command prompt window as administrator and run
-```"chef-solo -j C:\chef\webgis-windows.json"```
+```"chef-solo -j C:\chef\roles\webgis-windows.json"```
 6. To complete the installation of IIS on Windows 8/8.1 and Windows Server 2012, the machine needs to be rebooted after the first chef run, and chef needs to be run again after the reboot.  
 
 ## On Linux
