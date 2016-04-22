@@ -15,7 +15,7 @@ The ArcGIS cookbook will:
 
 Before setting up the deployment, you'll need to have obtained:
 * Setups for Esri software
-* Esri authorization files. Make sure to use the correct authorization file for different product. 
+* Esri authorization files. Make sure to use the correct authorization file for different products. 
 * A domain name for your web site
 * SSL certificate issued by certification authority for the domain (Note: If you don't define a CA-cert, this tool will generate and use a self-signed certificate for testing purposes. Self-signed certificates are not supported by Portal for ArcGIS.)
 
