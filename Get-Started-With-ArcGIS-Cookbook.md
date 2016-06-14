@@ -26,7 +26,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 ## On Windows
 
-1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (the recommended version is v12.5.1)
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (version v12.5.1 or later)
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\roles\webgis-windows.json file.
@@ -58,7 +58,7 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 + Support Non-English OS.
 
 Note: 
-+ Currently this cookbook supports ArcGIS 10.4. It doesn't support upgrading from previous versions of ArcGIS software. 
++ Currently this cookbook supports ArcGIS 10.4/10.4.1. It doesn't support upgrading from previous versions of ArcGIS software. 
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
 Copyright © Esri 2016
