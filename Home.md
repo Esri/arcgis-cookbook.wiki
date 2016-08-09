@@ -5,6 +5,9 @@ Welcome to the arcgis-cookbook wiki!
 [Get Started With ArcGIS Cookbook](https://github.com/Esri/arcgis-cookbook/wiki/Get-Started-With-ArcGIS-Cookbook)
 
 [arcgis‐server Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐server-Cookbook-Recipes)
+
 [arcgis‐geoevent Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐geoevent-Cookbook-Recipes)
+
 [arcgis‐desktop Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐desktop-Cookbook-Recipes)
+
 [arcgis‐pro Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐pro-Cookbook-Recipes)
