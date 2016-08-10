@@ -1,6 +1,6 @@
 *arcgis-pro* cookbook is used to install and configure ArcGIS Pro.
 
-Brief descriptions of arcgis-pro cookbook recipes along with cookbook attributes are available at [README.md](https://devtopia.esri.com/WebGIS/arcgis-automation/tree/master/cookbooks/arcgis-pro/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-pro cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-pro/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 ### default
 Installs and configures ArcGIS Pro.
