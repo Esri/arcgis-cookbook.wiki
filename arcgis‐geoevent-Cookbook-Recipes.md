@@ -1,6 +1,6 @@
 *arcgis-geoevent* cookbook is used to install and configure ArcGIS GeoEvent Extension for Server.
 
-Brief descriptions of arcgis-geoevent cookbook recipes along with cookbook attributes are available at [README.md](https://devtopia.esri.com/WebGIS/arcgis-automation/tree/master/cookbooks/arcgis-geoevent/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-geoevent cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-geoevent/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 Some cookbook attributes are not used directly by the recipes but used to set the default values for other attributes. For example, node['arcgis']['version'] attribute affects default values of node['arcgis']['...']['product_code'] attributes.
 
