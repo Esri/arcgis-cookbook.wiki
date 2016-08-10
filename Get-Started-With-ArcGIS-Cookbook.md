@@ -53,12 +53,12 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 
 ## Supported Platforms
 
-+ Windows: Windows 7, Windows 8 and 8.1, Windows 2008 and 2008 R2 Server, Windows 2012 and 2012 R2 Server
++ Windows: Windows 7, Windows 8 and 8.1, Windows 10, Windows 2008 and 2008 R2 Server, Windows 2012 and 2012 R2 Server
 + Linux: Ubuntu 14.04 LTS (Amazon AWS), Rhel 6.5, RHEL 7
 + Support Non-English OS.
 
 Note: 
-+ Currently this cookbook supports ArcGIS 10.4/10.4.1. It doesn't support upgrading from previous versions of ArcGIS software. 
++ Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5 Beta. It doesn't support upgrading from previous versions of ArcGIS software. 
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
 Copyright © Esri 2016
