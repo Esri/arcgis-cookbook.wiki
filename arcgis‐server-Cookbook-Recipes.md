@@ -1,6 +1,6 @@
 *arcgis-server* cookbook is used to install and configure ArcGIS Enterprise products, components, and tools.
 
-Brief descriptions of arcgis-server cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-server/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-server cookbook recipes along with cookbook attributes are available at [README.md](https://devtopia.esri.com/WebGIS/arcgis-automation/tree/master/cookbooks/arcgis-server/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 Some cookbook attributes are not used directly by the recipes but used to set the default values for other attributes. For example node['arcgis']['version'] attribute affects default values of node['arcgis']['...']['product_code'] attributes,   and node['arcgis']['...']['domain_name'] attributes affect default values of different URLs.
 
@@ -271,6 +271,10 @@ Attributes used by the recipe:
       "configure_autostart": true,
       "data_dir": "C:\\arcgisportal",
       "content_dir":"C:\\arcgisportal\\content",   
+      "content_store_type": "fileStore",
+      "content_store_provider": "FileSystem",
+      "content_store_connection_string": "C:\\arcgisportal\\content",
+      "object_store": null,
       "url": "https://localhost:7443/arcgis",
       "private_url": "https://domain.com:7443/arcgis",
       "web_context_url": "https://domain.com/portal",
@@ -378,6 +382,30 @@ Attributes used by the recipe on Linux:
 }
 ```
 
+### rds_egdb 
+Creates managed and replicated GeoDatabases in Amazon RDS DB instance.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "run_as_user": "arcgis",
+    "server": {
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
+      "private_url": "https://sitehost.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    },
+    "rds": {
+      "engine": "postgres",
+      "endpoint": "myinstance.123456789012.us-east-1.rds.amazonaws.com:5432",
+      "username": "EsriRDSAdmin",
+      "password": "changeit"
+    }
+  }
+}
+```
+
 ### server
 Installs and configures ArcGIS for Server site.
 
@@ -402,6 +430,8 @@ Attributes used by the recipe:
       "admin_password": "changeit",
       "system_properties": {},
       "log_level": "WARNING",
+      "log_dir": "C:\\arcgisserver\\logs",
+      "max_log_file_age": 90,
       "config_store_type": "FILESYSTEM",
       "config_store_connection_string": "C:\\arcgisserver\\config-store",
       "config_store_connection_secret": "",
@@ -440,6 +470,7 @@ Attributes used by the recipe:
       "directories_root": "C:\\arcgisserver",
       "url": "https://node.com:6443/arcgis",
       "primary_server_url": "https://sitehost.com:6443/arcgis",
+      "use_join_site_tool": false,
       "admin_username": "admin",
       "admin_password": "changeit",
       "keystore_file": "C:\\domain_com.pfx",
@@ -541,6 +572,24 @@ Attributes used by the recipe:
 ```
 
 Service configuration properties, such as configuredState, minInstancesPerNode, maxInstancesPerNode, and all other properties can be specified by node['arcgis']['server']['services']['properties'] attribute. 
+
+### sql_alias
+Creates SQL Server alias 'egdbhost' for Amazon RDS endpoint.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server"
+    },
+    "rds": {
+      "engine": "sqlserver-se",
+      "endpoint": "myinstance.123456789012.us-east-1.rds.amazonaws.com:1433"
+    }
+  }
+}
+```
 
 ### system
 Creates arcgis user account, includes 'hosts' recipe. On Linux the recipe also sets process and file limits for the user account to 25059 and 65535 respectively to meet the requirements of ArcGIS for Server setups.
