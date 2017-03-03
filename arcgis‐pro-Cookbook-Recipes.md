@@ -10,7 +10,7 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-      "version": "1.2",
+      "version": "1.4",
       "setup": "C:\\ArcGIS\\Pro\\ArcGISPro.msi",
       "install_dir": "C:\\Program Files\\ArcGIS\\Pro",
       "blockaddins": "#0",
