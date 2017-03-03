@@ -1,4 +1,4 @@
-*arcgis-desktop* cookbook is used to install and configure ArcGIS for Desktop and ArcGIS License Manager.
+*arcgis-desktop* cookbook is used to install and configure ArcGIS Desktop and ArcGIS License Manager.
 
 Brief descriptions of arcgis-desktop cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-desktop/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
@@ -11,12 +11,12 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.4",
+    "version": "10.5",
     "desktop": {
-      "setup": "C:\\ArcGIS\\10.4\\Desktop\\Setup.exe",
+      "setup": "C:\\ArcGIS\\10.5\\Desktop\\Setup.exe",
       "install_dir": "C:\\Program Files (x86)\\ArcGIS",
-      "authorization_file": "C:\\ArcGIS\\10.4\\Authorization_Files\\Server.prvc",
-      "authorization_file_version": "10.4",
+      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Server.prvc",
+      "authorization_file_version": "10.5",
       "install_features": "ALL",
       "software_class": "Viewer",
       "seat_preference": "Fixed",
@@ -32,7 +32,7 @@ Attributes used by the recipe:
   ]
 }
 ```
-:exclamation: Software authorization for ArcGIS for Desktop is only supported by the cookbook when "seat_preference" attribute value is "Fixed".
+:exclamation: Software authorization for ArcGIS Desktop is only supported by the cookbook when "seat_preference" attribute value is "Fixed".
 
 :grey_exclamation: Chef cookbook [ms_dotnet](https://supermarket.chef.io/cookbooks/ms_dotnet/) could be used to install .Net Framework version required by ArcGIS for Desktop. 
 
@@ -57,10 +57,10 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.4",
+    "version": "10.5",
     "run_as_user": "arcgis",
     "licensemanager": {
-      "setup": "C:\\ArcGIS\\10.4\\LicenseManager\\Setup.exe",
+      "setup": "C:\\ArcGIS\\10.5\\LicenseManager\\Setup.exe",
       "install_dir": "C:\\Program Files (x86)\\ArcGIS"
     }
   },
@@ -82,12 +82,12 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.4",
+    "version": "10.5",
     "desktop": {
-      "lp-setup": "C:\\ArcGIS\\10.4\\Desktop\\Japanese\\Setup.exe"
+      "lp-setup": "C:\\ArcGIS\\10.5\\Desktop\\Japanese\\Setup.exe"
     },
     "licensemanager": {
-      "lp-setup": "C:\\ArcGIS\\10.4\\LicenseManager\\Japanese\\Setup.exe"
+      "lp-setup": "C:\\ArcGIS\\10.5\\LicenseManager\\Japanese\\Setup.exe"
     }
   },
   "run_list":[
@@ -105,7 +105,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.4",
+    "version": "10.5",
     "run_as_user": "arcgis",
     "desktop": {
       "install_dir": "C:\\Program Files (x86)\\ArcGIS"
