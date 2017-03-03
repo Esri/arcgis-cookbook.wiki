@@ -1,6 +1,6 @@
 Welcome to the arcgis-cookbook wiki!
 
-[Esri](http://www.esri.com) provides a Chef Cookbook you can use to automate ArcGIS software installation and configuration. Use it to install  Portal for ArcGIS, ArcGIS for Server, ArcGIS Web Adaptor, and ArcGIS Data Store and configure them to work with each other. 
+[Esri](http://www.esri.com) provides a Chef Cookbook you can use to automate ArcGIS software installation and configuration. Use it to install  ArcGIS applications and configure them to work with each other. 
 
 [Get Started With ArcGIS Cookbook](https://github.com/Esri/arcgis-cookbook/wiki/Get-Started-With-ArcGIS-Cookbook)
 
