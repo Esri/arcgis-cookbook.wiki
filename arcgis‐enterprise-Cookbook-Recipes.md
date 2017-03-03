@@ -165,6 +165,7 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "run_as_user": "arcgis",
+    "run_as_password": "Pa$$w0rdPa$$w0rd",
     "fileserver": {
       "shares": ["C:\\arcgisserver", "C:\\arcgisdatastore", "C:\\arcgisportal"]
     },
