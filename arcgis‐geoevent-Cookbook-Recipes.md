@@ -1,11 +1,11 @@
-*arcgis-geoevent* cookbook is used to install and configure ArcGIS GeoEvent Extension for Server.
+*arcgis-geoevent* cookbook is used to install and configure ArcGIS GeoEvent Server.
 
 Brief descriptions of arcgis-geoevent cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-geoevent/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 Some cookbook attributes are not used directly by the recipes but used to set the default values for other attributes. For example, node['arcgis']['version'] attribute affects default values of node['arcgis']['...']['product_code'] attributes.
 
 ### default
-Installs and configures ArcGIS GeoEvent Extension for Server.
+Installs and configures ArcGIS GeoEvent Server.
 
 Attributes used by the recipe:
 ```JSON
@@ -15,7 +15,7 @@ Attributes used by the recipe:
     "run_as_user": "arcgis",
     "run_as_password": "Pa$$w0rdPa$$w0rd",
     "server": {
-      "install_dir": "C:\\Program Files (x86)\\ArcGIS",
+      "install_dir": "C:\\Program Files\\ArcGIS",
     },
     "geoevent": {
       "setup": "C:\\ArcGIS\\10.5\\GeoEvent\\Setup.exe",
@@ -30,7 +30,7 @@ Attributes used by the recipe:
 ```
 
 ### lp-install
-Installs language pack for ArcGIS GeoEvent Extension for Server..
+Installs language pack for ArcGIS GeoEvent Server.
 
 Attributes used by the recipe:
 ```JSON
@@ -48,7 +48,7 @@ Attributes used by the recipe:
 ```
 
 ### uninstall
-Uninstalls ArcGIS GeoEvent Extension for Server.
+Uninstalls ArcGIS GeoEvent Server.
 
 Attributes used by the recipe:
 ```JSON
@@ -57,7 +57,7 @@ Attributes used by the recipe:
     "version": "10.5",
     "run_as_user": "arcgis",
     "server": {
-      "install_dir": "C:\\Program Files (x86)\\ArcGIS"
+      "install_dir": "C:\\Program Files\\ArcGIS"
     }
   },
   "run_list":[
