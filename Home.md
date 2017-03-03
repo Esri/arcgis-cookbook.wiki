@@ -14,4 +14,4 @@ Welcome to the arcgis-cookbook wiki!
 
 [arcgis‐pro Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐pro-Cookbook-Recipes)
 
-[esri-iis Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri-iis-Cookbook-Recipes)
+[esri-iis Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri‐iis-Cookbook-Recipes)
