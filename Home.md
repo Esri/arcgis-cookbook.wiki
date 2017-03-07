@@ -1,4 +1,4 @@
-[![https://badges.gitter.im/gitterHQ/services.png](https://gitter.im/arcgis-cookbook/Lobby)]
+[![Gitter chat](https://badges.gitter.im/gitterHQ/services.png)](https://gitter.im/arcgis-cookbook/Lobby)
 
 Welcome to the ArcGIS Chef Cookbooks wiki!
 
