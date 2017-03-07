@@ -1,3 +1,5 @@
+(https://badges.gitter.im/gitterHQ/services.png)](https://gitter.im/arcgis-cookbook/Lobby)
+![https://badges.gitter.im/gitterHQ/services.png)](https://gitter.im/arcgis-cookbook/Lobby)
 Welcome to the ArcGIS Chef Cookbooks wiki!
 
 [Esri](http://www.esri.com) provides a Chef Cookbook you can use to automate ArcGIS software installation and configuration. Use it to install  ArcGIS applications and configure them to work with each other. 
@@ -15,5 +17,3 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 [arcgis‐pro Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐pro-Cookbook-Recipes)
 
 [esri-iis Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri‐iis-Cookbook-Recipes)
-
-(https://badges.gitter.im/gitterHQ/services.png)](https://gitter.im/arcgis-cookbook/Lobby)
