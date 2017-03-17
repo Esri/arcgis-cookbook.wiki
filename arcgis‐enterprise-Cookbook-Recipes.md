@@ -450,6 +450,8 @@ Attributes used by the recipe:
 }
 ```
 
+Consult ArcGIS Administrator directory API for more information about different site configuration parameters.
+
 ### server_node
 Installs ArcGIS Server on the machine and joins an existing site.
 
