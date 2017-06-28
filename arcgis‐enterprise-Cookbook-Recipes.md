@@ -491,6 +491,40 @@ Attributes used by the recipe:
 }
 ```
 
+### server_security
+Configures ArcGIS Server identity stores and assigns privileges to roles.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "url": "https://sitehost.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit",
+      "security": {
+        "user_store_config" : {
+          "type" : "BUILTIN", 
+          "properties" : {
+          }
+        },
+        "role_store_config" : {
+          "type" : "BUILTIN", 
+          "properties" : {
+        },
+        "privileges" : {
+          "PUBLISH" : [], 
+          "ADMINISTER" : []
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::server_security]"
+  ]
+}
+```
+
 ### server_wa
 Installs ArcGIS Web Adaptor and configures it with ArcGIS Server. IIS or Java application server such as Tomcat must be installed and configured before installing ArcGIS Web Adaptor.
 
