@@ -235,6 +235,20 @@ Attributes used by the recipe:
 }
 ```
 
+### patches
+Installs hot fixes and patches for ArcGIS Enterprise software.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis" : {
+    "patches" : {
+      "local_patch_folder" : "%USERPROFILE%\\Software\\Esri\\Patches"
+    }
+  }
+}
+```
+
 ### portal
 Installs, authorizes, and configures Portal for ArcGIS.
 
