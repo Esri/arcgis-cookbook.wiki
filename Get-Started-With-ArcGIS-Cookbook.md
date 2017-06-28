@@ -35,6 +35,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
     + If node['arcgis']['server']['domain_name'] or node['arcgis']['portal']['domain_name'] attributes are not specified,   the FQDN of the machine is used.
 5. Start a command prompt window as administrator and run
 ```"chef-solo -j C:\chef\roles\webgis-windows.json"```
+6. After the chef-client run is completed, Portal for ArcGIS and ArcGIS Server will be available at https://<hostname>/portal and https://<hostname>/server URLs respectively.
 
 Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, the machine needs to be rebooted after the first chef run, and chef needs to be run again after the reboot.  
 
@@ -50,6 +51,7 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
     + For the 'install_dir' attribute, specify the installation directory without the subfolder. For example, use "/data/work" instead of "/data/work/arcgis/server".
 5. As the super user, run
 ```"chef-solo -j /var/chef/node-rhel.json"```
+6. After the chef-client run is completed, Portal for ArcGIS and ArcGIS Server will be available at https://<hostname>/portal and https://<hostname>/server URLs respectively.
 
 ## Supported Platforms
 
