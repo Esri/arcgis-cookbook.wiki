@@ -525,6 +525,7 @@ Attributes used by the recipe:
         "role_store_config" : {
           "type" : "BUILTIN", 
           "properties" : {
+          }
         },
         "privileges" : {
           "PUBLISH" : [], 
