@@ -60,7 +60,7 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 + Support Non-English OS.
 
 Note: 
-+ Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5 Beta. It doesn't support upgrading from previous versions of ArcGIS software. 
++ Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5/10.5.1. It doesn't support upgrading from previous versions of ArcGIS software. 
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
 Copyright © Esri 2016
