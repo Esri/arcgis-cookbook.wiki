@@ -15,7 +15,7 @@ Attributes used by the recipe:
     "run_as_user": "arcgis",
     "run_as_password": "Pa$$w0rdPa$$w0rd",
     "server": {
-      "install_dir": "C:\\Program Files\\ArcGIS",
+      "install_dir": "C:\\Program Files\\ArcGIS"
     },
     "insights": {
       "version": "1.0",
