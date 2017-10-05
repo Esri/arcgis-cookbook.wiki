@@ -26,7 +26,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 ## On Windows
 
-1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (Any Chef  Client 12.* version starting from v12.5.1. Chef client 13.* is not yet supported by ArcGIS Coobooks)
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (Any Chef  Client 12.* version starting from v12.7. Chef client 13.* is not yet supported by ArcGIS Coobooks)
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\roles\webgis-windows.json file.
@@ -63,4 +63,4 @@ Note:
 + Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5/10.5.1. It doesn't support upgrading from previous versions of ArcGIS software. 
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
-Copyright © Esri 2016
+Copyright © Esri 2017
