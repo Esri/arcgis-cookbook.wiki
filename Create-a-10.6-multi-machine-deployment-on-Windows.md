@@ -11,7 +11,7 @@ Note: The main goal of this workflow is to demonstrate the deployment *process*.
 * A SSL certificate file for the domain name of the base ArcGIS Enterprise machine.
 * Starter Kit for Chef Server. See the options below under *Set up Chef Server*.
 
-Refer to <b> <a href="http://pchaudhary/Multimachine.html" target="new"> deployment architecture </a> </b> for better understanding.
+This deployment diagram illustrates the setup architecture:
 
 Below is the intended mapping for our five machines and deployment roles.
 
