@@ -11,8 +11,6 @@ Note: The main goal of this workflow is to demonstrate the deployment *process*.
 * A SSL certificate file for the domain name of the base ArcGIS Enterprise machine.
 * Starter Kit for Chef Server. See the options below under *Set up Chef Server*.
 
-This [deployment diagram illustrates the setup architecture](https://user-images.githubusercontent.com/31675357/34857315-ee50cc92-f6fe-11e7-9b86-5106105a6cf8.png) for our specific example.
-
 Below is the intended mapping for our five machines and deployment roles.
 
 1. Machine 1 -> Chef workstation
@@ -20,6 +18,8 @@ Below is the intended mapping for our five machines and deployment roles.
 3. Machine 3 -> Big Data Store (bds)
 4. Machine 4 -> Primary GeoAnalytics Server, file server (gaserver and fileserver)
 5. Machine 5 -> Secondary GeoAnalytics Server (gaserver_node)
+
+![](https://user-images.githubusercontent.com/31675357/34857315-ee50cc92-f6fe-11e7-9b86-5106105a6cf8.png)
 
 ## Prerequisites
 
