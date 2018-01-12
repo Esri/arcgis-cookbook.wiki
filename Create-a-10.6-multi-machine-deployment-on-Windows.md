@@ -28,7 +28,7 @@ Below is the intended mapping for our five machines and deployment roles.
     ```
     winrm quickconfig -q
     ```
-    If WinRM service is not configured on any machine, then above command will be configure it on machine.
+    If WinRM service is not configured on any machine, then above command will configure it on machine.
 
 2. Make sure you have one Windows user (local or domain) with administrator privilege on each machine. This user is used in subsequent PowerShell scripts for deployment purposes.
 
