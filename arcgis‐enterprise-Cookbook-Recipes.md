@@ -290,7 +290,11 @@ Attributes used by the recipe:
       "security_question_answer":"bacon",
       "keystore_file": "C:\\domain_com.pfx",
       "keystore_password": "test",
-      "cert_alias": "domain.com"
+      "cert_alias": "domain.com",
+      "root_cert": "",
+      "root_cert_alias": "",
+      "upgrade_backup": true,
+      "upgrade_rollback": true
     }
   },
   "run_list": [
@@ -323,7 +327,9 @@ Attributes used by the recipe:
       "url": "https://standby.com:7443/arcgis",
       "primary_machine_url": "https://primary.com:7443/arcgis",
       "admin_username": "admin",
-      "admin_password": "changeit"
+      "admin_password": "changeit",
+      "upgrade_backup": true,
+      "upgrade_rollback": true
     }
   },
   "run_list": [
