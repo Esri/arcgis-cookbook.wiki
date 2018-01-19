@@ -666,7 +666,7 @@ Attributes used by the recipe:
 
 `node['arcgis']['run_as_password']` attribute is not required on Linux.
 
-### webgis_installed
+### enterprise_installed
 Installs ArcGIS Server, Portal for ArcGIS, ArcGIS Data Store, and ArcGIS Web Adaptors for server and portal.
 
 Attributes used by the recipe:
@@ -699,12 +699,12 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_installed]"
+    "recipe[arcgis-enterprise::enterprise_installed]"
   ]
 }
 ```
 
-### webgis_uninstalled
+### enterprise_uninstalled
 Uninstalls all ArcGIS Enterprise software of the specified version.
 
 Attributes used by the recipe:
@@ -728,12 +728,12 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_uninstalled]"
+    "recipe[arcgis-enterprise::enterprise_uninstalled]"
   ]
 }
 ```
 
-### webgis_validate
+### enterprise_validate
 Checks if ArcGIS Enterprise setups and authorization files exist.
 
 Attributes used by the recipe:
@@ -756,7 +756,7 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_validate]"
+    "recipe[arcgis-enterprise::enterprise_validate]"
   ]
 }
 ```
