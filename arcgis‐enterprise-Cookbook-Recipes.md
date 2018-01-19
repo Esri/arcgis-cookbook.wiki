@@ -452,7 +452,8 @@ Attributes used by the recipe:
       "config_store_connection_secret": "",
       "keystore_file": "C:\\domain_com.pfx",
       "keystore_password": "test",
-      "cert_alias": "domain.com"
+      "cert_alias": "domain.com",
+      "soc_max_heap_size" : 64
     },
     "python": {
       "install_dir": "C:\\Python27"
@@ -493,7 +494,8 @@ Attributes used by the recipe:
       "admin_password": "changeit",
       "keystore_file": "C:\\domain_com.pfx",
       "keystore_password": "test",
-      "cert_alias": "domain.com"
+      "cert_alias": "domain.com",
+      "soc_max_heap_size" : 64
     },
     "python": {
       "install_dir": "C:\\Python27"
