@@ -1,6 +1,6 @@
 # Deploy a full stack ArcGIS for Server Web GIS on a single machine.
 
-The ArcGIS cookbook will:
+The arcgis-enterprise Chef cookbooks will:
 
 1. Install ArcGIS Server, authorize it, create a site and enable HTTPS in Server Admin.
 1. Install IIS on Windows or Tomcat and Java on Linux if not installed.
@@ -26,7 +26,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 ## On Windows
 
-1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (Any Chef  Client 12.* version starting from v12.7. Chef client 13.* is not yet supported by ArcGIS Coobooks)
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/) (Chef Client version v12.7 or newer)
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\roles\webgis-windows.json file.
@@ -55,12 +55,12 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 
 ## Supported Platforms
 
-+ Windows: Windows 7, Windows 8 and 8.1, Windows 10, Windows 2008 and 2008 R2 Server, Windows 2012 and 2012 R2 Server
-+ Linux: Ubuntu 14.04 LTS (Amazon AWS), Rhel 6.5, RHEL 7
++ Windows: Windows 7, Windows 8 and 8.1, Windows 10, Windows Server 2008 and 2008 R2, Windows Server 2012 and 2012 R2, Windows Server 2016 
++ Linux: Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, RHEL 6.5, RHEL 7
 + Support Non-English OS.
 
 Note: 
-+ Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5/10.5.1. It doesn't support upgrading from previous versions of ArcGIS software. 
++ Currently this cookbook supports ArcGIS 10.4/10.4.1/10.5/10.5.1/10.6.
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
-Copyright © Esri 2017
+Copyright © Esri 2018
