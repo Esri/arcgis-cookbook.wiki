@@ -227,7 +227,7 @@ Replace _username_ and _password_ in command below with those specific to your d
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
 
-##### 2. Modify node values in ```'C:\chef-repo\roles\gaserver.json'``` and ```'C:\chef-repo\roles\fileserver.json'``` files on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
+##### 2. Modify node values in ```'C:\chef-repo\roles\gaserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
 
   ```
    cmd.exe /c "knife upload roles\gaserver.json"
