@@ -4,6 +4,8 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 
 [Esri](http://www.esri.com) provides a Chef Cookbook you can use to automate ArcGIS software installation and configuration. Use it to install  ArcGIS applications and configure them to work with each other. 
 
+[Here, you'll find all you need to automate your Web GIS installation and administration.](http://esri.github.io/arcgis-cookbook/)
+
 [Get Started With ArcGIS Cookbook](https://github.com/Esri/arcgis-cookbook/wiki/Get-Started-With-ArcGIS-Cookbook)
 
 [arcgis‐enterprise Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐enterprise-Cookbook-Recipes)
