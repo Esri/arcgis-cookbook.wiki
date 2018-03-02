@@ -1,6 +1,6 @@
 This workflow describes how to deploy ArcGIS Enterprise 10.6 on a set of Ubuntu machines using Chef Server. It requires basic knowledge of [ArcGIS Enterprise](https://enterprise.arcgis.com) and of Linux. Familiarity with Chef is recommended.
 
-To follow this workflow for Windows machines, see [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
+To follow this workflow for Windows machines, see [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server).
 
 The Chef Server model is optimal for a multi-machine deployment like this because all of the work is initiated from your workstation, using a Chef Server as a repository.
 
