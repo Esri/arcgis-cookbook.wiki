@@ -1,5 +1,7 @@
 This workflow describes how to deploy ArcGIS Enterprise 10.6 on a set of Windows machines using Chef Server.
 
+To follow this workflow for Linux machines, see [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
+
 Note: The main goal of this workflow is to demonstrate the deployment *process*. Chef cookbook can configure any ArcGIS Enterprise deployment pattern. Please refer to [the ArcGIS Enterprise documentation](https://enterprise.arcgis.com/en/get-started/latest/windows/additional-server-deployment.htm) to pick the ideal deployment architecture for your organization.
 
 ### Before beginning this workflow, we have:
