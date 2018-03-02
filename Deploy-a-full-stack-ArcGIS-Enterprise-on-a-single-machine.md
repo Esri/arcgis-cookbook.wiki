@@ -1,6 +1,4 @@
-# Deploy a full stack ArcGIS for Server Web GIS on a single machine.
-
-The arcgis-enterprise Chef cookbooks will:
+In this workflow, the arcgis-enterprise Chef cookbooks will:
 
 1. Install ArcGIS Server, authorize it, create a site and enable HTTPS in Server Admin.
 1. Install IIS on Windows or Tomcat and Java on Linux if not installed.
