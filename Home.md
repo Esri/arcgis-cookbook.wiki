@@ -6,7 +6,7 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 
 [Here, you'll find all you need to automate your Web GIS installation and administration.](http://esri.github.io/arcgis-cookbook/)
 
-[Get Started With ArcGIS Cookbook](https://github.com/Esri/arcgis-cookbook/wiki/Get-Started-With-ArcGIS-Cookbook)
+[Deploy a full stack ArcGIS Enterprise on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine)
 
 [arcgis‐enterprise Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis‐enterprise-Cookbook-Recipes)
 
