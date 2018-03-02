@@ -1,16 +1,16 @@
-Web GIS is an ArcGIS deployment pattern that includes Portal for ArcGIS, ArcGIS for Server, and ArcGIS Data Store.
+ArcGIS Enterprise is an ArcGIS deployment pattern that includes Portal for ArcGIS, ArcGIS for Server, and ArcGIS Data Store.
 
-[Get Started With ArcGIS Cookbook](https://github.com/Esri/arcgis-cookbook/wiki/Get-Started-With-ArcGIS-Cookbook) page describes how to deploy full stack Web GIS on a single machine.
+[Deploy a full stack ArcGIS Enterprise on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine) page describes how to deploy full stack Web GIS on a single machine.
 
-The additional steps for manual deployment of highly available Web GIS are described in these help topics:
+The additional steps for manual deployment of highly available base ArcGIS Enterprise are described in these help topics:
 * [Configuring a highly available portal](http://server.arcgis.com/en/portal/latest/administer/windows/configuring-a-highly-available-portal.htm)
 * [Installing ArcGIS for Server on multiple machines](http://server.arcgis.com/en/server/latest/install/windows/installing-arcgis-for-server-on-multiple-machines.htm)
 * [Tasks to perform after you create a data store](http://server.arcgis.com/en/data-store/latest/install/windows/post-setup-tasks.htm)
 
-ArcGIS Chef cookbook helps to simplify and accelerate HA Web GIS deployment by automating these steps. To deploy 10.4 HA Web GIS you will need:
+ArcGIS Chef cookbook helps to simplify and accelerate HA base ArcGIS Enterprise deployment by automating these steps. To deploy HA base ArcGIS Enterprise you will need:
 * ArcGIS Chef Cookbook  v2.2.0 or later;
 * Chef-client 12.5.1 or later;
-* Setups files for Portal for ArcGIS 10.4, ArcGIS 10.4 for Server, ArcGIS 10.4 Data Store, and ArcGIS 10.4 Web Adaptor for IIS;
+* Setups files for Portal for ArcGIS, ArcGIS for Server, ArcGIS Data Store, and ArcGIS Web Adaptor for IIS;
 * Authorization files for Portal for ArcGIS and ArcGIS for Server;
 * A domain name for the Web GIS site;
 * SSL certificate issued to the domain name of the Web GIS site;
@@ -18,7 +18,7 @@ ArcGIS Chef cookbook helps to simplify and accelerate HA Web GIS deployment by a
 * Highly available file server;
 * Two machines that meet ArcGIS for Server and Portal for ArcGIS system requirements (see [Portal for ArcGIS system requirements](http://server.arcgis.com/en/portal/latest/install/windows/portal-for-arcgis-system-requirements.htm) and [ArcGIS for Server system requirements]( http://server.arcgis.com/en/server/latest/install/windows/arcgis-for-server-system-requirements.htm)).
 
-Using Chef-Server to deploy the Web GIS site on multiple machines is recommended but is not strictly required. This workflow describes deploying HA Web GIS using Chef-Solo without using Chef-Server.
+Using Chef-Server to deploy the Web GIS site on multiple machines is recommended but is not strictly required. This workflow describes deploying HA base ArcGIS Enterprise using Chef-Solo without using Chef-Server.
 
 ## On Windows
 
