@@ -245,7 +245,10 @@ Attributes used by the recipe:
     "patches" : {
       "local_patch_folder" : "%USERPROFILE%\\Software\\Esri\\Patches"
     }
-  }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::patches]"
+  ]
 }
 ```
 
