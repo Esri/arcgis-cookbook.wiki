@@ -306,6 +306,36 @@ Attributes used by the recipe:
 }
 ```
 
+### portal_security
+Configures Portal for ArcGIS identity stores and assigns privileges to roles.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "portal": {
+      "url": "https://sitehost.com:7443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit",
+      "security": {
+        "user_store_config" : {
+          "type" : "BUILTIN", 
+          "properties" : {
+          }
+        },
+        "role_store_config" : {
+          "type" : "BUILTIN", 
+          "properties" : {
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::portal_security]"
+  ]
+}
+```
+
 ### portal_standby
 Installs and configures Portal for ArcGIS on standby machine
 
