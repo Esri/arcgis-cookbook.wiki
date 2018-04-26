@@ -6,7 +6,7 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 
 [Here, you'll find all you need to automate your ArcGIS installation and administration.](http://esri.github.io/arcgis-cookbook/)
 
-## ArcGIS Chef Cookbooks Recipes
+## Recipes
 - [arcgis-desktop cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90desktop-Cookbook-Recipes)
 - [arcgis-enterprise cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90enterprise-Cookbook-Recipes)
 - [arcgis-geoevent cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90geoevent-Cookbook-Recipes)
@@ -14,3 +14,8 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-pro cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90pro-Cookbook-Recipes)
 - [esri-iis cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90iis-Cookbook-Recipes)
 - [esri-tomcat cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
+
+## Tutorials
+- [Deploy a full stack ArcGIS Enterprise on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine)
+- [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
+- [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
