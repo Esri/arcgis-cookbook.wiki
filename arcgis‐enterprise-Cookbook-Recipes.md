@@ -115,7 +115,7 @@ Attributes used by the recipe:
       "web_context_url": "https://domain.com/server",
       "admin_username": "admin",
       "admin_password": "changeit",
-      "is_hosting": true
+      "is_hosting": false
     },
     "portal": {
       "wa_url": "https://domain.com/portal",
