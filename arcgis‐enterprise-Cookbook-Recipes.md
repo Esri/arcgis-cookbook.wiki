@@ -32,6 +32,81 @@ Attributes used by the recipe:
   ]
 }
 ```
+### datasources
+The recipe is used to:
+- Create local folders in the Node's file system,
+- Create Windows network shares,
+- Register a folder as an ArcGIS Server's data source --> you can even set different publisher and server paths,
+- Register either a folder with SDE connection files or an array of SDE connection files as ArcGIS Server data sources,
+- Block the copying of data to ArcGIS Server when publishing content.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "url": "https://sitehost.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    },
+    "datasources":{
+      "block_data_copy":true,
+      "folders":[
+        {
+          "server_path":"D:\\Mapfiles",
+          "create_folder":true,
+          "security_permissions":{
+            "authorize_arcgis_service_account":true
+          },
+          "share_folder":true,
+          "share_name":"Mapfiles",
+          "sharing_permissions":{
+            "full_control_members":["MyDomain\\MyUser", "MyDomain\\MyGroup"]
+          },
+          "publish_folder":{
+            "identifier":"Mapfiles",
+            "publish_with_hostname":true
+          }
+        },{
+          "server_path":"D:\\Data",
+          "create_folder":true,
+          "security_permissions":{
+            "authorize_arcgis_service_account":true,
+            "full_control_members":["MyDomain\\MyUser", "MyDomain\\MyGroup"]
+          },
+          "share_folder":true,
+          "share_name":"Data",
+          "sharing_permissions":{
+            "full_control_members":["MyDomain\\MyUser", "MyDomain\\MyGroup"]
+          },
+          "publish_folder":{
+            "identifier":"Data",
+            "publish_with_hostname":true
+          }
+        },{
+          "server_path":"D:\\Data",
+          "publish_folder":{
+            "identifier":"Data_With_Alias",
+            "publish_alternative_path":"\\\\<<DNS-Alias>>\\Data"
+          }
+        },{
+          "publish_folder":{
+            "identifier":"OtherData",
+            "publish_alternative_path":"\\\\Path\\To\\Other\\Data"
+          }
+        }
+      ],
+      "sde_files":{
+        "folder":"\\\\Folder\\With\\SDE\\Files",
+        "files":["\\\\AnotherFolder\\With\\SDE\\Files\\File1.sde", "\\\\AnotherFolder\\With\\SDE\\Files\\File2.sde"]
+      }
+    }
+  },
+  "run_list":[
+    "recipe[arcgis-enterprise::datasources]"
+  ]
+}
+```
 
 ### datastore
 Installs and configures ArcGIS Data Store on primary machine.
@@ -79,6 +154,20 @@ Applies to: ArcGIS 10.5 and never versions.
 
 The recipe uses that same attributes as arcgis-enterprise::enable_geoanalytics recipe.
 
+### disable_imagehosting
+Resets the image hosting configuration on the Portal for ArcGIS. 
+
+Applies to: ArcGIS 10.5 and never versions.
+
+The recipe uses that same attributes as arcgis-enterprise::enable_imagehosting recipe.
+
+### disable_rasteranalytics
+Resets the raster analytics server role in the Portal for ArcGIS. 
+
+Applies to: ArcGIS 10.5 and never versions.
+
+The recipe uses that same attributes as arcgis-enterprise::enable_rasteranalytics recipe.
+
 ### egdb
 Registers enterprise GeoDatabases with ArcGIS Server.
 
@@ -109,7 +198,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
+    "version": "10.6",
     "server": {
       "private_url": "https://domain.com:6443/arcgis",
       "web_context_url": "https://domain.com/server",
@@ -125,6 +214,160 @@ Attributes used by the recipe:
   },
   "run_list": [
     "recipe[arcgis-enterprise::enable_geoanalytics]"
+  ]
+}
+```
+
+### enable_imagehosting
+Configures the Portal for ArcGIS to perform image hosting.
+
+Applies to: ArcGIS 10.5 and never versions.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6",
+    "server": {
+      "private_url": "https://domain.com:6443/arcgis",
+      "web_context_url": "https://domain.com/server",
+      "admin_username": "admin",
+      "admin_password": "changeit",
+      "is_hosting": false
+    },
+    "portal": {
+      "wa_url": "https://domain.com/portal",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::enable_imagehosting]"
+  ]
+}
+```
+
+
+### enable_rasteranalytics
+Configures the Portal for ArcGIS to perform raster analytics.
+
+Applies to: ArcGIS 10.5 and never versions.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6",
+    "server": {
+      "private_url": "https://domain.com:6443/arcgis",
+      "web_context_url": "https://domain.com/server",
+      "admin_username": "admin",
+      "admin_password": "changeit",
+      "is_hosting": false
+    },
+    "portal": {
+      "wa_url": "https://domain.com/portal",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::enable_rasteranalytics]"
+  ]
+}
+```
+
+### enterprise_installed
+Installs ArcGIS Server, Portal for ArcGIS, ArcGIS Data Store, and ArcGIS Web Adaptors for server and portal.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.5",
+    "run_as_user": "arcgis",
+    "run_as_password": "Pa$$w0rdPa$$w0rd",
+    "server": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\Server\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
+      "wa_name": "server"
+    },
+    "portal": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\Portal\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
+      "wa_name": "portal"
+    },
+    "data_store": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\DataStore\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
+    },
+    "web_adaptor": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\WebAdaptorIIS\\Setup.exe",
+      "install_dir": ""
+    },
+    "python": {
+      "install_dir": "C:\\Python27"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::webgis_installed]"
+  ]
+}
+```
+
+### enterprise_uninstalled
+Uninstalls all ArcGIS Enterprise software of the specified version.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.5",
+    "server": {
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
+      "wa_name": "server"
+    },
+    "portal": {
+      "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
+      "wa_name": "portal"
+    },
+    "data_store": {
+      "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
+    },
+    "web_adaptor": {
+      "install_dir": ""
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::webgis_uninstalled]"
+  ]
+}
+```
+
+### enterprise_validate
+Checks if ArcGIS Enterprise setups and authorization files exist.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\Server\\Setup.exe",
+      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Server.prvc"
+    },
+    "portal": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\Portal\\Setup.exe",
+      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Portal.prvc"
+    },
+    "data_store": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\DataStore\\SetupFile\\Setup.exe"
+    },
+    "web_adaptor": {
+      "setup": "C:\\ArcGIS\\10.5\\Setups\\WebAdaptorIIS\\Setup.exe"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::webgis_validate]"
   ]
 }
 ```
@@ -208,6 +451,126 @@ For empty IP address strings the IPv4 address of the machine is used.
 ### iptables
 Configures iptables to forward ports 80/443 to 8080/8443.
 
+### install_datastore
+Installs ArcGIS Data Store on the machine.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6.1",
+    "run_as_user": "arcgis",
+    "run_as_password": "Pa$$w0rdPa$$w0rd",
+    "data_store": {
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 10.6.1\\ArcGISDataStore\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\DataStore",
+      "data_dir": "C:\\arcgisdatastore",
+      "backup_dir": "C:\\arcgisdatastore\\backup",      
+      "install_system_requirements": true,
+      "configure_autostart": true
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::install_datastore]"
+  ]
+}
+```
+
+### install_portal
+Installs Portal for ArcGIS on the machine.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6.1",
+    "run_as_user": "arcgis",
+    "run_as_password": "Pa$$w0rdPa$$w0rd",
+    "portal": {
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 10.6.1\\PortalForArcGIS\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
+      "install_system_requirements":  true,
+      "configure_autostart": true,
+      "data_dir": "C:\\arcgisportal"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::install_portal]"
+  ]
+}
+```
+
+### install_portal_wa
+Installs ArcGIS Web Adaptor instance for Portal for ArcGIS.
+
+Attributes used by the recipe on Windows:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6.1",
+    "web_adaptor": {
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 10.6.1\\WebAdaptorIIS\\Setup.exe",
+      "install_dir": "",
+      "install_system_requirements": true
+    },
+    "portal": {
+      "wa_name": "portal"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::install_portal_wa]"
+  ]
+}
+```
+
+### install_server
+Installs ArcGIS Server on the machine.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6.1",
+    "run_as_user": "arcgis",
+    "run_as_password": "Pa$$w0rdPa$$w0rd",
+    "server": {
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 10.6.1\\ArcGISServer\\Setup.exe",
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
+      "install_system_requirements": true,
+      "configure_autostart": true
+    },
+    "python": {
+      "install_dir": "C:\\Python27"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::install_server]"
+  ]
+}
+```
+
+### install_server_wa
+Installs ArcGIS Web Adaptor instance for ArcGIS Server.
+
+Attributes used by the recipe on Windows:
+```JSON
+{
+  "arcgis": {
+    "version": "10.6.1",
+    "web_adaptor": {
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 10.6.1\\WebAdaptorIIS\\Setup.exe",
+      "install_dir": ""
+    },
+    "server": {
+      "wa_name": "server"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::install_server_wa]"
+  ]
+}
+```
+
 ### lp-install
 Installs language packs for ArcGIS Enterprise software.
 
@@ -234,7 +597,6 @@ Attributes used by the recipe:
   ]
 }
 ```
-
 ### patches
 Installs hot fixes and patches for ArcGIS Enterprise software.
 
@@ -504,8 +866,6 @@ Attributes used by the recipe:
 }
 ```
 
-Consult ArcGIS Administrator directory API for more information about different site configuration parameters.
-
 ### server_node
 Installs ArcGIS Server on the machine and joins an existing site.
 
@@ -545,7 +905,6 @@ Attributes used by the recipe:
   ]
 }
 ```
-
 ### server_security
 Configures ArcGIS Server identity stores and assigns privileges to roles.
 
@@ -566,7 +925,6 @@ Attributes used by the recipe:
         "role_store_config" : {
           "type" : "BUILTIN", 
           "properties" : {
-          }
         },
         "privileges" : {
           "PUBLISH" : [], 
@@ -681,7 +1039,53 @@ Attributes used by the recipe:
       "engine": "sqlserver-se",
       "endpoint": "myinstance.123456789012.us-east-1.rds.amazonaws.com:1433"
     }
-  }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::sql_alias]"
+  ]
+}
+```
+
+### start_server
+Starts ArcGIS Server on the machine.
+
+Attributes used by the recipe:
+```JSON
+{
+  "run_list": [
+    "recipe[arcgis-enterprise::start_server]"
+  ]
+}
+```
+
+### stop_machine
+Stops the local machine in ArcGIS Server's site.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "url": "https://domain.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::stop_machine]"
+  ]
+}
+```
+
+### stop_server
+Stops ArcGIS Server on the machine.
+
+Attributes used by the recipe:
+```JSON
+{
+  "run_list": [
+    "recipe[arcgis-enterprise::stop_server]"
+  ]
 }
 ```
 
@@ -707,97 +1111,21 @@ Attributes used by the recipe:
 
 `node['arcgis']['run_as_password']` attribute is not required on Linux.
 
-### enterprise_installed
-Installs ArcGIS Server, Portal for ArcGIS, ArcGIS Data Store, and ArcGIS Web Adaptors for server and portal.
-
-Attributes used by the recipe:
-```JSON
-{
-  "arcgis": {
-    "version": "10.5",
-    "run_as_user": "arcgis",
-    "run_as_password": "Pa$$w0rdPa$$w0rd",
-    "server": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Server\\Setup.exe",
-      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
-      "wa_name": "server"
-    },
-    "portal": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Portal\\Setup.exe",
-      "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
-      "wa_name": "portal"
-    },
-    "data_store": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\DataStore\\Setup.exe",
-      "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
-    },
-    "web_adaptor": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\WebAdaptorIIS\\Setup.exe",
-      "install_dir": ""
-    },
-    "python": {
-      "install_dir": "C:\\Python27"
-    }
-  },
-  "run_list": [
-    "recipe[arcgis-enterprise::enterprise_installed]"
-  ]
-}
-```
-
-### enterprise_uninstalled
-Uninstalls all ArcGIS Enterprise software of the specified version.
-
-Attributes used by the recipe:
-```JSON
-{
-  "arcgis": {
-    "version": "10.5",
-    "server": {
-      "install_dir": "C:\\Program Files\\ArcGIS\\Server",
-      "wa_name": "server"
-    },
-    "portal": {
-      "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
-      "wa_name": "portal"
-    },
-    "data_store": {
-      "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
-    },
-    "web_adaptor": {
-      "install_dir": ""
-    }
-  },
-  "run_list": [
-    "recipe[arcgis-enterprise::enterprise_uninstalled]"
-  ]
-}
-```
-
-### enterprise_validate
-Checks if ArcGIS Enterprise setups and authorization files exist.
+### unregister_machine
+Unregisters the local machine from the ArcGIS Server's site.
 
 Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
     "server": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Server\\Setup.exe",
-      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Server.prvc"
-    },
-    "portal": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Portal\\Setup.exe",
-      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Portal.prvc"
-    },
-    "data_store": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\DataStore\\SetupFile\\Setup.exe"
-    },
-    "web_adaptor": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\WebAdaptorIIS\\Setup.exe"
+      "url": "https://domain.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit"
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::enterprise_validate]"
+    "recipe[arcgis-enterprise::unregister_machine]"
   ]
 }
 ```
