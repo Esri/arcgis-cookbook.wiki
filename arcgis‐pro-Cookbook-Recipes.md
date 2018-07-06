@@ -11,7 +11,7 @@ Attributes used by the recipe:
   "arcgis": {
     "pro": {
      "version": "2.1",
-     "authorization_file_version": "10.6",
+     "authorization_file_version": "2.1",
      "setup": "C:\\ArcGIS\\ArcGIS Pro 2.1\\ArcGISPro\\ArcGISPro.msi",
      "allusers": 1,
      "authorization_type": "SINGLE_USE",
@@ -34,7 +34,7 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-      "version": "1.2"
+      "version": "2.1"
     }
   },
   "run_list":[
