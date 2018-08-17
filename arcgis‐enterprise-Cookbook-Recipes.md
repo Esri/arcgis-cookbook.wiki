@@ -310,7 +310,7 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_installed]"
+    "recipe[arcgis-enterprise::enterprise_installed]"
   ]
 }
 ```
