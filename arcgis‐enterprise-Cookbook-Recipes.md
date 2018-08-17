@@ -339,7 +339,7 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_uninstalled]"
+    "recipe[arcgis-enterprise::enterprise_uninstalled]"
   ]
 }
 ```
@@ -367,7 +367,7 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
-    "recipe[arcgis-enterprise::webgis_validate]"
+    "recipe[arcgis-enterprise::enterprise_validate]"
   ]
 }
 ```
