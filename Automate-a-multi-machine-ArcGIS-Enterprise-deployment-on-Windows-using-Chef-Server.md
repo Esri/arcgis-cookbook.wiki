@@ -6,7 +6,7 @@ Note: The main goal of this workflow is to demonstrate the deployment *process*.
 
 ### Before beginning this workflow, we have:
 * Five Windows machines in the same domain with access to the internet. 
-* Setups for ArcGIS Enterprise 10.6. Note the name of your file. For setup files named "Setup.exe," you should define them in the JSON configuration files using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-installing and should be defined using the `setups_archive` variable.
+* Setups for ArcGIS Enterprise 10.6. Note the name of your file. For setup files named "Setup.exe," you should define them in the JSON configuration files using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setups_archive` variable.
 * Software authorization files for ArcGIS Enterprise 10.6 (Portal for ArcGIS and ArcGIS GIS Server) and for ArcGIS GeoAnalytics Server 10.6.
 * A SSL certificate file for the domain name of the base ArcGIS Enterprise machine.
 * Starter Kit for Chef Server. See the options below under *Prepare Chef Server*.
