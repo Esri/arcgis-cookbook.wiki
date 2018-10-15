@@ -37,7 +37,7 @@ Configure the primary Web GIS machine:
 1. Edit c:\chef\webgis-windows-ha-primary.json file. 
 * Set run_as_user and run_as_password attributes values to the user account that has full access to the network shares on the file server.
 * If the `repository` variable is defined, you do not need to also specify the path to your setup file. 
-* If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-installing and should be defined using the `setups_archive` variable.
+* If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setups_archive` variable.
 1. Start a command line window as an administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-primary.json’
 
 Configure the secondary Web GIS machine:
