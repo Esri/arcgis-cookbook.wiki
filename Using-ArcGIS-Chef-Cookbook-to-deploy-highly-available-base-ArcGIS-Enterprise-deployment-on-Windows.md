@@ -40,6 +40,9 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
   1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the secondary machine.
   1. Extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
   1. Edit c:\chef\webgis-windows-ha-secondary.json file. Set run_as_user and run_as_password attributes values to the user account that has full access to the network shares on the file server. 
+    + If the `repository` variable is defined, you do not need to also specify the path to your setup file.
+    + If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-installing and should be defined using the `setups_archive` variable.
+    https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine
   1. Start a command line window as administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-secondary.json’
 1. Configure NLB
   1. Add the machines to NLB
