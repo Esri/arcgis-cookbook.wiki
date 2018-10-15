@@ -49,8 +49,6 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
     + If SSL certificate for Tomcat is not specified, chef generates and uses a self-signed certificate.
     + If node['arcgis']['server']['domain_name'] or node['arcgis']['portal']['domain_name'] attributes are not specified,   the FQDN of the machine is used.
     + For the 'install_dir' attribute, specify the installation directory without the subfolder. For example, use "/data/work" instead of "/data/work/arcgis/server".
-    + If the `repository` variable is defined, you do not need to also specify the path to your setup file.
-    + If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-installing and should be defined using the `setups_archive` variable.
 5. As the super user, run
 ```"chef-solo -j /var/chef/node-rhel.json"```
 6. After the chef-solo run is completed, Portal for ArcGIS and ArcGIS Server will be available at https://hostname/portal and https://hostname/server URLs respectively.
