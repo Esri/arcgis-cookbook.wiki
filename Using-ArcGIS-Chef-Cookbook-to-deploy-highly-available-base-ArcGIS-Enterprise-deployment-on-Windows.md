@@ -22,31 +22,33 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
 
 ## On Windows
 
-1. Configure file server machine
-  1. Create ‘arcgis’ user account on the file server machine (alternatively, a domain user account could be used).
-  1. Create a network file share on the file server machine and give the ‘arcgis’ user account read/write access to the share.
+Configure file server machine
+1. Create ‘arcgis’ user account on the file server machine (alternatively, a domain user account could be used).
+1. Create a network file share on the file server machine and give the ‘arcgis’ user account read/write access to the share.
 1. On primary and secondary machines configure Windows firewall. 
-  1. For Portal for ArcGIS open ports 7080, 7443, 7005, 7099, 7199, and 7654 for inbound/outbound communication with the peer machine. 
-  1. For ArcGIS Server open ports 1098, 4000-4004, 6006, 6080, 6099, and 6443 for inbound/outbound communication with the peer machine. 
-  1. For ArcGIS Data Store open ports for inbound/outbound communication with the peer machine. Open ports 80 and 443 for inbound traffic from NLB.
-1. Configure the primary Web GIS machine
-  1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
-  1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the primary machine.
-  1. Extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
-  1. Edit c:\chef\webgis-windows-ha-primary.json file. 
+1. For Portal for ArcGIS open ports 7080, 7443, 7005, 7099, 7199, and 7654 for inbound/outbound communication with the peer machine. 
+1. For ArcGIS Server open ports 1098, 4000-4004, 6006, 6080, 6099, and 6443 for inbound/outbound communication with the peer machine. 
+1. For ArcGIS Data Store open ports for inbound/outbound communication with the peer machine. Open ports 80 and 443 for inbound traffic from NLB.
+
+Configure the primary Web GIS machine:
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
+1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the primary machine.
+1. Extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
+1. Edit c:\chef\webgis-windows-ha-primary.json file. 
 * Set run_as_user and run_as_password attributes values to the user account that has full access to the network shares on the file server.
 * If the `repository` variable is defined, you do not need to also specify the path to your setup file. 
 * If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-installing and should be defined using the `setups_archive` variable.
-  1. Start a command line window as administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-primary.json’
-1. Configure the secondary Web GIS machine
-  1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
-  1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the secondary machine.
-  1. Extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
-  1. Edit c:\chef\webgis-windows-ha-secondary.json file. Set run_as_user and run_as_password attributes values to the user account that has full access to the network shares on the file server. 
-    https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine
-  1. Start a command line window as administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-secondary.json’
-1. Configure NLB
-  1. Add the machines to NLB
+1. Start a command line window as an administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-primary.json’
+
+Configure the secondary Web GIS machine
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/).
+1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the secondary machine.
+1. Extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\coobooks\windows; etc.
+1. Edit c:\chef\webgis-windows-ha-secondary.json file, as you did for the first machine. https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine
+1. Start a command line window as an administrator and run ‘chef-solo -j C:\chef\webgis-windows-ha-secondary.json’
+
+Configure NLB
+Add the machines to NLB
 
 NOTE: Configuring ArcGIS Web Adaptor with Portal requires providing the site domain name and actually sends requests to this domain. The domain name typically points to NLB. In some cases NLB does not forward requests to a machine unless the machine is healthy, that is an application-level health-check succeeds, and the machine is not healthy unless it is fully configured and is ready to accept the traffic. To solve this chicken-egg problem the cookbook adds an entry to  ‘\Windows\System32\drivers\etc\hosts’ file to points the domain name to local IP address. After that the requests to the site domain name from the machine go directly to the machine and bypass NLB. To disable this feature remove hostsfile_entry resources from ‘portal’ and ‘server_wa’ recipes.
 
