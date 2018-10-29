@@ -26,7 +26,7 @@ Configure the file server machine:
 1. Create ‘arcgis’ user account on the file server machine.
 1. Create a network file share (let say "/shared/arcgis/") on the file server machine and give the ‘arcgis’ user account read/write access to the share.
 To do so please follow the tutorial described here :
-[nfs tutorial](https://www.howtoforge.com/tutorial/setting-up-an-nfs-server-and-client-on-centos-7/#-mounting-nfs-shares-at-boot-time )
+[nfs tutorial](https://www.howtoforge.com/tutorial/setting-up-an-nfs-server-and-client-on-centos-7/)
 
 1. On primary and secondary machines : de-activate firewalld, enable and start iptables.
 1. For Portal for ArcGIS open ports 7080, 7443, 7005, 7099, 7199, and 7654 for inbound/outbound communication with the peer machine. 
