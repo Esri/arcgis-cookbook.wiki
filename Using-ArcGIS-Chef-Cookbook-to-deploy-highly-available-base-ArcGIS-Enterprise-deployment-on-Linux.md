@@ -24,7 +24,7 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
 
 Configure the file server machine:
 1. Create ‘arcgis’ user account on the file server machine.
-1. Create a network file share on the file server machine and give the ‘arcgis’ user account read/write access to the share.
+1. Create a network file share (let say "/shared/arcgis/") on the file server machine and give the ‘arcgis’ user account read/write access to the share.
 To do so please follow the tutorial described here :
 [nfs tutorial](https://www.howtoforge.com/tutorial/setting-up-an-nfs-server-and-client-on-centos-7/#-mounting-nfs-shares-at-boot-time )
 
