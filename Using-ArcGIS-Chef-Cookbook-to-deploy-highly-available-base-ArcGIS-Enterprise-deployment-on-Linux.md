@@ -42,7 +42,7 @@ Configure the primary Web GIS machine:
 Configure the secondary Web GIS machine:
 1. Install [Linux Chef Client](https://www.chef.io/chef/install/).
 1. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to the secondary machine.
-1. Edit /var/chef/roles/webgis-rhel-ha-primary.json file. 
+1. Edit /var/chef/roles/webgis-rhel-ha-secondary.json file. 
 1. Open a shell console and run ‘chef-solo -j /var/chef/roles/webgis-rhel-ha-secondary.json’
 
 Add the machines to your NLB.
