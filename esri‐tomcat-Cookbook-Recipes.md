@@ -16,7 +16,10 @@ Installs Apache Tomcat and configures HTTPS listener.
     "keystore_password": null,
     "domain_name": "domain.com",
     "ssl_enabled_protocols" : "TLSv1.2,TLSv1.1,TLSv1"
-  }
+  },
+  "run_list" : [
+    "recipe[esri-tomcat]"
+  ]
 }
 ```
 If the specified keystore file does not exists, the recipe generates a self-signed SSL certificate for the specified domain.
