@@ -12,6 +12,8 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-geoevent cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90geoevent-Cookbook-Recipes)
 - [arcgis-insights cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90insights-Cookbook-Recipes)
 - [arcgis-pro cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90pro-Cookbook-Recipes)
+- [arcgis-egdb cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90egdb-Cookbook-Recipes)
+- [arcgis-repository cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90repository-Cookbook-Recipes)
 - [esri-iis cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90iis-Cookbook-Recipes)
 - [esri-tomcat cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
 
