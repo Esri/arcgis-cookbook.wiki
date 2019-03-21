@@ -1,6 +1,6 @@
 _arcgis-repository_ cookbook downloads ArcGIS software setups from remote to local repositories.
 
-Brief descriptions of arcgis-enterprise cookbook recipes along with cookbook attributes are available at [README.md](https://devtopia.esri.com/WebGIS/arcgis-automation/tree/master/cookbooks/arcgis-reppository/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-enterprise cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/esri/arcgis-cookbook/tree/master/cookbooks/arcgis-reppository/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 node['arcgis']['repository']['archives'] attribute defines path to local ArcGIS software repository with ArcGIS software setup archives. If setup archive for the specified software version is found in the local repository and node['arcgis'][...]['setup'] path is not explicitly specified, the setup is extracted from the archive to the setups repository specified by node['arcgis']['repository']['setups'] attribute and is used to install the software.
 
