@@ -18,6 +18,6 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [esri-tomcat cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
 
 ## Tutorials
-- [Deploy a full stack ArcGIS Enterprise on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine)
+- [Deploy a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
 - [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
 - [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
