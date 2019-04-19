@@ -19,6 +19,5 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 
 ## Tutorials
 - [Deploy a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
-- [Upgrade a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Upgrade-an-existing-base-ArcGIS-Enterprise-deployment-on-a-single-machine) to 10.7.1. Note that the existing deployment must have been installed using Chef.
 - [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
 - [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
