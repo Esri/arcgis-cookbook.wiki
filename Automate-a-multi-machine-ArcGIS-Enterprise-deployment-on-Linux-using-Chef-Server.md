@@ -1,4 +1,4 @@
-This workflow describes how to deploy ArcGIS Enterprise 10.6 on a set of Ubuntu machines using Chef Server. It requires basic knowledge of [ArcGIS Enterprise](https://enterprise.arcgis.com) and of Linux. Familiarity with Chef is recommended.
+This workflow describes how to deploy ArcGIS Enterprise on a set of Ubuntu machines using Chef Server. It requires basic knowledge of [ArcGIS Enterprise](https://enterprise.arcgis.com) and of Linux. Familiarity with Chef is recommended.
 
 To follow this workflow for Windows machines, see [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server).
 
@@ -8,8 +8,8 @@ Note: The main goal of this workflow is to demonstrate the deployment *process*.
 
 ### Before beginning this workflow, we have:
 * Five Ubuntu machines with access to the internet. (If you are in a disconnected intranet, you must have the Chef SDK and ArcGIS Chef resources available on your intranet.)
-* Setups for ArcGIS Enterprise 10.6 for Linux
-* Software authorization files for ArcGIS Enterprise 10.6 (Portal for ArcGIS and ArcGIS GIS Server) and for ArcGIS GeoAnalytics Server 10.6.
+* Setups for ArcGIS Enterprise for Linux
+* Software authorization files for ArcGIS Enterprise (Portal for ArcGIS and ArcGIS GIS Server) and for ArcGIS GeoAnalytics Server. All software and authorization files should be for the same version.
 * A SSL certificate file for the domain name of the base ArcGIS Enterprise machine.
 * Starter Kit for Chef Server. See the options below under *Prepare Chef Server*.
 
@@ -54,7 +54,7 @@ sudo dpkg -i chefdk_1.1.16-1_amd64.deb
 ## Prepare Chef Server for ArcGIS Enterprise Deployment
 
 ##### 1. Copy cookbooks onto your Chef workstation machine.
-Download the [arcgis-3.2.0-cookbooks.tar.gz](https://github.com/Esri/arcgis-cookbook/releases/download/v3.2.0/arcgis-3.2.0-cookbooks.tar.gz) and [arcgis-enterprise-linux-roles.zip](https://github.com/Esri/arcgis-cookbook/releases/download/v3.2.0/arcgis-enterprise-linux-roles.zip). Untar the contents of the *arcgis-3.2.0-cookbooks.tar.gz* file into the ```~/chef-repo/cookbooks``` directory on your Chef workstation machine.
+[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases/download) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
 
 ##### 2. Upload cookbooks to the Chef server. Run the command below.
 
@@ -91,10 +91,10 @@ sudo chmod -R 777 /gisdata/arcgisserver
 ##### 2. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
 Switch back to your Chef workstation machine.
 
-A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Run the following command, with some changes: Replace ```HOST2PRIVATEIP``` and ```ssh_key``` in the command below with those specific to your deployment. 
+A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Run the following command, with some changes: Replace ```HOST2PRIVATEIP``` and ```ssh_key``` in the command below with those specific to your deployment. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; Esri recommends using any version between 12.6 and 13.8. 
 
    ```
-knife bootstrap HOST2PRIVATEIP -N baseenterprise -i ~/.ssh/ssh_key.pem -x ubuntu --sudo
+knife bootstrap HOST2PRIVATEIP -N baseenterprise -i ~/.ssh/ssh_key.pem -x ubuntu --sudo  --bootstrap-version '13.8.0'
    ```
 
 ```HOST2PRIVATEIP``` refers to the private IP address of Machine 2. ```ssh_key``` refers to the SSH key used to connect with Machine 2.
@@ -133,7 +133,7 @@ Update values for nodes like ```REPOMACHINEIP```, ```yourdomainname```, file pat
 Run the following command, replacing the ```HOST3PRIVATEIP``` and ```ssh_key``` parameters with your own as with the previous machine.
 
    ```
-knife bootstrap HOST3PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo
+knife bootstrap HOST3PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
   ```
 
 ##### 2. Modify node values in the file ```~/chef-repo/roles/bds.json'``` available on your Chef workstation machine with values specific to your deployment, and upload it to the Chef server.
@@ -178,7 +178,7 @@ sudo chmod -R 777 /gisdata/arcgisserver
 As before, substitute the sample parameters for your own, specific to Machine 4, and run the command.
 
    ```
-   knife bootstrap HOST4PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo
+   knife bootstrap HOST4PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
    ```
 
 ##### 3. Modify node values in the ```~/chef-repo/roles/fileserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
@@ -215,7 +215,7 @@ After the Chef run finishes, a file server is configured on Machine 4, as depict
 Run the following command, replacing the sample parameters with your own as before.
 
    ```
-   knife bootstrap HOST5PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo
+   knife bootstrap HOST5PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
    ```
 
 ##### 2. Modify node values in the ```~/chef-repo/roles/gaserver.json``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
