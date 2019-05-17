@@ -82,7 +82,7 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 ## Prepare Chef Server for ArcGIS Enterprise Deployment
 
 ##### 1. Copy cookbooks onto your Chef workstation machine.
-[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases/download) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
+[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
 
 ##### 2. Upload cookbooks to the Chef server. Run the command below in the PowerShell console.
 
