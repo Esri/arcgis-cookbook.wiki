@@ -54,7 +54,7 @@ sudo dpkg -i chefdk_1.1.16-1_amd64.deb
 ## Prepare Chef Server for ArcGIS Enterprise Deployment
 
 ##### 1. Copy cookbooks onto your Chef workstation machine.
-[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases/download) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
+[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
 
 ##### 2. Upload cookbooks to the Chef server. Run the command below.
 
