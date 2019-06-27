@@ -1129,3 +1129,23 @@ Attributes used by the recipe:
   ]
 }
 ```
+
+### webstyles
+
+Installs ArcGIS WebStyles.
+
+Attributes used by the recipe:
+
+```JSON
+{
+  "arcgis": {
+   "version":"10.7.1",
+    "webstyles": {
+      "setup":"C:\\ArcGIS\\10.7.1\\Setups\\ArcGIS 10.7.1\\ArcGISWebStyles\\Setup.exe"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::webstyles]"
+  ]
+}
+```
