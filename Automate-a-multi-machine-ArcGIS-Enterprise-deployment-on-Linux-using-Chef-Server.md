@@ -63,7 +63,7 @@ sudo dpkg -i chefdk_1.1.16-1_amd64.deb
    ```
 
 ##### 3. Copy the 'roles' and 'environments' folders on your Chef workstation machine.
-Unzip your *arcgis-enterprise-linux-roles.zip* file and move its two folders into ```~chef-repo/roles``` and ```~chef-repo/environments``` folders, respectively.
+Unzip your *arcgis-enterprise-linux-roles.tar.gz* file and move its two folders into ```~chef-repo/roles``` and ```~chef-repo/environments``` folders, respectively.
 
 ##### 4. Modify the ```~/chef-repo/environments/demo.json``` file.
 Edit this file in any editor. The file has a number of sample values meant to be replaced. Substitute values for these nodes specific to your deployment, such as ```MACHINE2PRIVATEIP``` (the Private IP address of Machine 2), ```yourdomainname``` (the FQDN for mywebsite.mydomain.com), ```REPOMACHINEIP``` (the IP address of the Linux machine serving as your repository), and so on.
