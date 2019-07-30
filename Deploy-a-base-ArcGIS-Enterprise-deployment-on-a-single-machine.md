@@ -24,7 +24,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
 
 ## On Windows
 
-1. Install [Windows Chef Client](https://www.chef.io/chef/install/). ArcGIS Chef cookbooks support Chef-Client versions 12.7 to 13.8.
+1. Install [Windows Chef Client](https://www.chef.io/chef/install/). ArcGIS Chef cookbooks support Chef-Client versions 13 and 14.
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Extract the content of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis; c:\chef\cookbooks\windows; etc.
 4. Edit c:\chef\roles\arcgis-enterprise-windows.json file.
@@ -41,7 +41,7 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 
 ## On Red Hat Enterprise Linux
 
-1. Install [Linux Chef Client](https://www.chef.io/chef/install/). ArcGIS Chef cookbooks support Chef-Client versions 12.7 to 13.8.
+1. Install [Linux Chef Client](https://www.chef.io/chef/install/). ArcGIS Chef cookbooks support Chef-Client versions 13 and 14.
 2. Download the [arcgis cookbook](https://github.com/Esri/arcgis-cookbook/releases) to your machine.
 3. Unzip and untar the gz file to the /var/chef folder. The final folder structure should be /var/chef/cookbooks/arcgis; /var/chef/cookbooks/tomcat; etc.
 4. Edit /var/chef/roles/arcgis-enterprise-rhel.json file.
