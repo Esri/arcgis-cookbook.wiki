@@ -32,7 +32,7 @@ RedHat will remove this default setting, as mentioned in https://bugzilla.redhat
     + If SSL certificate for IIS is not specified by node['arcgis']['iis']['keystore_file'] attribute, chef generates and uses a self-signed certificate.
     + If node['arcgis']['server']['domain_name'] or node['arcgis']['portal']['domain_name'] attributes are not specified,   the FQDN of the machine is used.
     + If the `repository` variable is defined, you do not need to also specify the path to your setup file.
-    + If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setup_archive` variable.
+    + If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setup` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setup_archive` variable.
 5. Start a command prompt window as administrator and run
 ```"chef-solo -j C:\chef\roles\arcgis-enterprise-windows.json"```
 6. After the chef-solo run is completed, Portal for ArcGIS and ArcGIS Server will be available at https://hostname/portal and https://hostname/server URLs respectively.
