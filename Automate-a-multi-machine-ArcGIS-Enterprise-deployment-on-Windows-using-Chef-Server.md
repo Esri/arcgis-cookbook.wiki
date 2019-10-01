@@ -108,7 +108,7 @@ Open the file in a text editor like Notepad++. The file has a number of sample v
 A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME2 with system/host name of your Machine 2. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; Esri recommends using any version between 12.6 and 13.8. 
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME2 --winrm-user 'username' --winrm-password 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   cmd.exe /c "knife bootstrap windows winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 2. _password_ refers to the password of your Windows administrator user.
@@ -146,7 +146,7 @@ Update values for nodes like REPOMACHINE, yourdomainname, file paths, user names
 Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME3 with system/host name of Machine 3.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME3 --winrm-user 'username' --winrm-password 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   cmd.exe /c "knife bootstrap windows winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
   ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 3. _password_ refers to the password of your Windows administrator user.
@@ -185,7 +185,7 @@ Most organizations probably already have a file server in place. If you do, then
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME4 with system/host name of Machine 4.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME4 --winrm-user 'username' --winrm-password 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   cmd.exe /c "knife bootstrap windows winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
@@ -224,7 +224,7 @@ After the Chef run finishes, a file server is configured on Machine 4, as depict
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME5 with system/host name of Machine 5.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME5 --winrm-user 'username' --winrm-password 'password' --node-name gaserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   cmd.exe /c "knife bootstrap windows winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
@@ -294,10 +294,10 @@ The above workflow was designed to make the deployment process easier to underst
 A sample PowerShell script would be:
 
 ```
-knife bootstrap windows winrm HOSTNAME2 --winrm-user 'AVWORLD\USER' --winrm-password 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME3 --winrm-user 'AVWORLD\USER' --winrm-password 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME4 --winrm-user 'AVWORLD\USER' --winrm-password 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME5 --winrm-user 'AVWORLD\USER' --winrm-password 'password' --node-name gaserver --bootstrap-version '13.8.0'  --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
+knife bootstrap windows winrm HOSTNAME2 -U 'AVWORLD\USER' -P 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
+knife bootstrap windows winrm HOSTNAME3 -U 'AVWORLD\USER' -P 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
+knife bootstrap windows winrm HOSTNAME4 -U 'AVWORLD\USER' -P 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
+knife bootstrap windows winrm HOSTNAME5 -U 'AVWORLD\USER' -P 'password' --node-name gaserver --bootstrap-version '13.8.0'  --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
 
 knife upload roles\baseenterprise.json
 knife upload roles\bds.json
