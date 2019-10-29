@@ -24,7 +24,10 @@ The default list of features depends on the Windows version.
                     "IIS-ManagementScriptingTools", "IIS-StaticContent", "IIS-BasicAuthentication",
                     "IIS-WindowsAuthentication", "IIS-Metabase" ]
     }
-  }
+  },
+  "run_list": [
+    "recipe[esri-iis]"
+  ]
 }
 ```
 If the specified keystore file does not exists, the recipe generates a self-signed SSL certificate for the specified domain.
