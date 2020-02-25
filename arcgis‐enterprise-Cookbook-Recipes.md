@@ -621,17 +621,18 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
+    "version": "10.8",
     "run_as_user": "arcgis",
     "run_as_password": "Pa$$w0rdPa$$w0rd",
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "portal": {
       "domain_name": "domain.com",
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Portal\\Setup.exe",
+      "setup": "C:\\ArcGIS\\10.8\\Setups\\Portal\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
-      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Portal.prvc",
-      "authorization_file_version": "10.5",
+      "authorization_file": "C:\\ArcGIS\\10.8\\Authorization_Files\\portal.json",
+      "user_license_type_id" : "creatorUT",
+      "authorization_file_version": "10.8",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "data_dir": "C:\\arcgisportal",
@@ -886,6 +887,7 @@ Attributes used by the recipe:
       "install_system_requirements":  true,
       "configure_autostart": true,
       "directories_root": "C:\\arcgisserver",
+      "log_dir": "C:\\arcgisserver\\logs",
       "url": "https://node.com:6443/arcgis",
       "primary_server_url": "https://sitehost.com:6443/arcgis",
       "use_join_site_tool": false,
