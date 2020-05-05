@@ -62,4 +62,4 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 Note: 
 + For a disconnected environment, make sure you have access to the component resources, e.g. for Tomcat, .NET Framework, etc.
 
-Copyright © Esri 2018
+Copyright © Esri 2020
