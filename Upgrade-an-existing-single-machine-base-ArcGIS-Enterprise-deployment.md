@@ -13,7 +13,9 @@ In this workflow, you will use the arcgis-enterprise cookbook to upgrade an exis
 
 ## Windows or Linux
 
-1. Download and install [Chef Client](https://downloads.chef.io/chef/stable/14.14.29#windows). ArcGIS Chef cookbooks support Chef-Client versions 13 and 14. For Windows Server 2019 it is recommended to use 14.14.29.
+1. Download and install [Chef Client](https://downloads.chef.io/chef/stable/14.14.29#windows). ArcGIS Chef cookbooks support Chef-Client versions 13 and 14. 
+   
+   > Note: For Windows Server 2019 it is recommended to use 14.14.29.
 2. Download the latest arcgis-cookbook that corresponds with the ArcGIS Enterprise version you are upgrading to [here](https://github.com/Esri/arcgis-cookbook/releases).
 3. Extract the contents of the cookbook.
    * If using Windows, extract the contents of the cookbook zip file to C:\chef. The final folder structure should be c:\chef\cookbooks\arcgis-enterprise; c:\chef\cookbooks\arcgis-repository; etc.
