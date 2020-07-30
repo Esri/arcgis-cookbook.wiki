@@ -26,4 +26,4 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [Upgrade an existing base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Upgrade-an-existing-single-machine-base-ArcGIS-Enterprise-deployment)
 
 ## Dependencies
-- [Chef Client Compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility)
+- [Chef Client Compatibility Matrix](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility)
