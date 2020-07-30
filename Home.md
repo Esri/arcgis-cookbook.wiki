@@ -16,6 +16,8 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-repository cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90repository-Cookbook-Recipes)
 - [esri-iis cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90iis-Cookbook-Recipes)
 - [esri-tomcat cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
+- [arcgis-notebooks cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90notebooks-Cookbook-Recipes)
+- [arcgis-mission cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90mission-Cookbook-Recipes)
 
 ## Tutorials
 - [Deploy a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
