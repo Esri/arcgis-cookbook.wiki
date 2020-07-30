@@ -12,10 +12,18 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-geoevent cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90geoevent-Cookbook-Recipes)
 - [arcgis-insights cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90insights-Cookbook-Recipes)
 - [arcgis-pro cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90pro-Cookbook-Recipes)
+- [arcgis-egdb cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90egdb-Cookbook-Recipes)
+- [arcgis-repository cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90repository-Cookbook-Recipes)
 - [esri-iis cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90iis-Cookbook-Recipes)
 - [esri-tomcat cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
+- [arcgis-notebooks cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90notebooks-Cookbook-Recipes)
+- [arcgis-mission cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90mission-Cookbook-Recipes)
 
 ## Tutorials
-- [Deploy a full stack ArcGIS Enterprise on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-full-stack-ArcGIS-Enterprise-on-a-single-machine)
+- [Deploy a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
 - [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
 - [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
+- [Upgrade an existing base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Upgrade-an-existing-single-machine-base-ArcGIS-Enterprise-deployment)
+
+## Dependencies
+- [Chef Client Compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility)
