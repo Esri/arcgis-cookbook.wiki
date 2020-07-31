@@ -10,7 +10,7 @@ The additional steps for manual deployment of highly available (HA) base ArcGIS 
 ArcGIS Chef cookbook helps to simplify and accelerate HA base ArcGIS Enterprise deployment by automating these steps. To deploy HA base ArcGIS Enterprise you will need:
 * ArcGIS Chef Cookbook  v3.2.0 or later;
 * Chef-client 12.5.1 or later;
-  * Refer to the [Chef Client Compatibility Matrix](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) to determine which is the best version to use with the version of cookbooks.
+  * Refer to the [Chef Client Compatibility Matrix](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) to determine which is the best version to use.
 * Setups files for Portal for ArcGIS, ArcGIS for Server, ArcGIS Data Store, and ArcGIS Web Adaptor for IIS;
 * Authorization files for Portal for ArcGIS and ArcGIS for Server;
 * A domain name for the Web GIS site;
@@ -33,7 +33,7 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
 * Note that the following two [recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90enterprise-Cookbook-Recipes) are predefined in the run-list which will create the file share: 
   * arcgis-enterprise::system
   * arcgis-enterprise::fileserver
-* Set run_as_user and run_as_password attributes values. This can be a local account or an existing domain account, and will be given full access to the file share.
+* Set run_as_user and run_as_password attributes values. This can be a local account or an existing domain account, and the cookbook will grant this account full access to the file share it creates.
 5. Start a command line window as an administrator and run ```chef-solo -j C:\chef\arcgis-enterprise-windows-file-server.json```
 
 **Configure the primary Web GIS machine:**
@@ -53,7 +53,7 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
   * "recipe[arcgis-enterprise::datastore]"
 * Set run_as_user and run_as_password attributes values to the user account that was specified in your c:\chef\roles\arcgis-enterprise-windows-file-server.json file.
 * If the [repository](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90repository-cookbook-recipes#default) variable is defined, you do not need to also specify the path to your setup file. 
-* If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setups_archive` variable.
+* If you are specifying the path to your setup file, examine your file. Setup files named "Setup.exe" should be defined in the JSON using the `setups` variable; setup files named in a format such as "ArcGIS_Server_Windows_1081_175203.exe" are self-extracting and should be defined using the `setups_archive` variable.
 * Additional attributes can be added. A full list can be found in the arcgis-enterprise [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-enterprise#attributes). For example, you may want to consider adding node['arcgis']['portal']['web_context_url'] and node['arcgis']['server']['web_context_url'], which can be used to define your existing Network Load Balancer.
 
 5. Once the Chef run has completed on the file server machine, start a command line window as an administrator and run ```chef-solo -j C:\chef\roles\arcgis-enterprise-windows-ha-primary.json```
@@ -74,7 +74,7 @@ Using Chef-Server to deploy the Web GIS site on multiple machines is recommended
   * "recipe[arcgis-enterprise::server_wa]",
   * "recipe[arcgis-enterprise::datastore_standby]",
   * "recipe[arcgis-enterprise::federation]"
-* A common practice is to move the [arcgis-enterprise::federation recipe](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90enterprise-Cookbook-Recipes#federation) into its own json file, which can be ran separately after the Chef run for secondary Web GIS machine has completed. 
+* A common practice is to move the [arcgis-enterprise::federation recipe](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90enterprise-Cookbook-Recipes#federation) into its own role json file, which then can be ran separately after the Chef run for secondary Web GIS machine has completed. 
 5. Once the Chef run has completed on the primary Web GIS machine, start a command line window as an administrator and run ```chef-solo -j C:\chef\arcgis-enterprise-windows-ha-secondary.json```
 
 Add the machines to your NLB.
