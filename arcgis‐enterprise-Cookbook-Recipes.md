@@ -1132,6 +1132,26 @@ Attributes used by the recipe:
 }
 ```
 
+### unregister_machines
+Unregisters from the ArcGIS Server site all the server machines except for the local.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "url": "https://domain.com:6443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit",
+      "install_dir": "C:\\Program Files\\ArcGIS\\Server"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::unregister_machines]"
+  ]
+}
+```
+
 ### webstyles
 
 Installs ArcGIS WebStyles.
