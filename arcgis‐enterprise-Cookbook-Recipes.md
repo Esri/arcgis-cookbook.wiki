@@ -604,8 +604,8 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis" : {
-    "patches" : {
-      "local_patch_folder" : "%USERPROFILE%\\Software\\Esri\\Patches"
+    "repository" : {
+      "patches" : "%USERPROFILE%\\Software\\Esri\\Patches"
     }
   },
   "run_list": [
