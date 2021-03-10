@@ -55,7 +55,7 @@ Note: To complete the installation of IIS on Windows 8 and Windows Server 2012, 
 
 ## Supported Platforms
 
-+ Windows: Windows 7, Windows 8 and 8.1, Windows 10, Windows Server 2008 and 2008 R2, Windows Server 2012 and 2012 R2, Windows Server 2016, Windows Server 2019 
++ Windows 8 and 8.1, Windows 10, Windows Server 2008 and 2008 R2, Windows Server 2012 and 2012 R2, Windows Server 2016, Windows Server 2019 
 + Linux: Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS RHEL 6.5, RHEL 7
 + Support Non-English OS.
 
