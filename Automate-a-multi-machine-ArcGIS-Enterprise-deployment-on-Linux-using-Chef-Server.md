@@ -46,7 +46,9 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 
 ```
 wget https://packages.chef.io/files/stable/chef-workstation/21.2.278/ubuntu/20.04/chef-workstation_21.2.278-1_amd64.deb
+```
 
+```
 dpkg -i chef-workstation_21.2.278-1_amd64.deb
 ```
 
