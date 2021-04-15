@@ -4,6 +4,7 @@ This page is to help clarify the supported and recommended versions of ArcGIS an
 
 Cookbook Version | ArcGIS Enterprise | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 10.8.1, 10.8, 10.7.1, 10.7 | >= 13.0 | 14.14.29 | -
 3.6.0 | 10.8.1, 10.8, 10.7.1, 10.7 | >= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 10.8, 10.7.1, 10.7 | >= 13.0 < 15.0 | 14.14.29 |
 3.4.0 | 10.7.1, 10.7  | >= 12.6 < 15.0 | 13.6.0 |
@@ -18,6 +19,7 @@ Cookbook Version | ArcGIS Enterprise | Supported Chef Client Versions | Recommen
 
 Cookbook Version | ArcGIS Desktop | ArcGIS License Manager | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | --- | --- |:---:|
+3.6.1 | 10.8.1, 10.8, 10.7.1, 10.7 | 2020.0, 2019.2, 2019.1, 2019.0, 2018.1, 2018.0|>= 13.0 | 14.14.29 | -
 3.6.0 | 10.8.1, 10.8, 10.7.1, 10.7 | 2020.0, 2019.2, 2019.1, 2019.0, 2018.1, 2018.0|>= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 10.8, 10.7.1, 10.7 | 2019.2, 2018.1, 2018.0, 10.6, 10.5.1, 10.5, 10.4.1, 10.4|>= 13.0 < 15.0 | 14.14.29 |
 3.4.0 | 10.7.1, 10.7, 10.7, 10.6.1, 10.6, 10.5.1, 10.5, 10.4.1, 10.4 | 2018.1, 2018.0, 10.6, 10.5.1, 10.5, 10.4.1, 10.4|>= 12.6 < 15.0 | 13.6.0 |
@@ -32,6 +34,7 @@ Cookbook Version | ArcGIS Desktop | ArcGIS License Manager | Supported Chef Clie
 
 Cookbook Version | ArcGIS Pro | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 2.6, 2.5, 2.4 | >= 13.0 | 14.14.29 | -
 3.6.0 | 2.6, 2.5, 2.4 | >= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 2.5, 2.4 | >= 13.0 < 15.0 | 14.14.29 |
 3.4.0 | 2.4, 2.3, 2.1, 2.0 | >= 12.6 < 15.0 | 13.6.0 |
@@ -46,6 +49,7 @@ Cookbook Version | ArcGIS Pro | Supported Chef Client Versions | Recommended Che
 
 Cookbook Version | ArcGIS Insights | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 2020.3, 2020.2, 2020.1, 3.4.1, 3.4, 3.3.1, 3.3, 3.2.1, 3.2, 3.1, 3.0, 2.3, 2.2.1, 2.1, 2.0  | >= 13.0 | 14.14.29 |-
 3.6.0 | 2020.1, 3.4.1, 3.4, 3.3.1, 3.3, 3.2.1, 3.2, 3.1, 3.0, 2.3, 2.2.1, 2.1, 2.0  | >= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 3.3.1, 3.3, 3.2.1, 3.2, 3.1, 3.0, 2.3, 2.2.1, 2.1, 2.0  | >= 13.0 < 15.0 | 14.14.29 |
 3.4.0 | 3.2.1, 3.2, 3.1, 3.0, 2.3, 2.2.1, 2.1, 2.0 | >= 12.6 < 15.0 | 13.6.0 |
@@ -60,6 +64,7 @@ Cookbook Version | ArcGIS Insights | Supported Chef Client Versions | Recommende
 
 Cookbook Version | ArcGIS GeoEvent Server | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 10.8.1, 10.8, 10.7.1, 10.7 | >= 13.0 | 14.14.29 |-
 3.6.0 | 10.8.1, 10.8, 10.7.1, 10.7 | >= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 10.8, 10.7.1, 10.7 | >= 13.0 < 15.0 | 14.14.29 |
 3.4.0 | 10.7.1, 10.7  | >= 12.6 < 15.0 | 13.6.0 |
@@ -74,6 +79,7 @@ Cookbook Version | ArcGIS GeoEvent Server | Supported Chef Client Versions | Rec
 
 Cookbook Version | ArcGIS Notebook Server | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 10.8.1, 10.8, 10.7.1 | >= 13.0 | 14.14.29 |-
 3.6.0 | 10.8.1, 10.8, 10.7.1 | >= 13.0 < 15.0 | 14.14.29 |
 3.5.0 | 10.8, 10.7.1 | >= 13.0 < 15.0 | 14.14.29 |
 
@@ -81,4 +87,5 @@ Cookbook Version | ArcGIS Notebook Server | Supported Chef Client Versions | Rec
 
 Cookbook Version | ArcGIS Mission Server | Supported Chef Client Versions | Recommended Chef Client Version |
 :---: | --- | :---: | :---: |
+3.6.1 | 10.8.1, 10.8 | >= 13.0 | 14.14.29 |-
 3.6.0 | 10.8.1, 10.8 | >= 13.0 < 15.0 | 14.14.29 |
