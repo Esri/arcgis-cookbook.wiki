@@ -42,11 +42,12 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 
 ##### 1. SSH to the Chef workstation machine (Machine 1).
 
-##### 2. On the Chef workstation machine, [install ChefDK](https://docs.chef.io/install_dk.html).
+##### 2. On the Chef workstation machine, [install Chef Workstation](https://docs.chef.io/workstation/install_workstation/#linux).
 
 ```
-wget https://packages.chef.io/files/stable/chefdk/1.1.16/ubuntu/16.04/chefdk_1.1.16-1_amd64.deb
-sudo dpkg -i chefdk_1.1.16-1_amd64.deb
+wget https://packages.chef.io/files/stable/chef-workstation/21.2.278/ubuntu/20.04/chef-workstation_21.2.278-1_amd64.deb
+
+dpkg -i chef-workstation_21.2.278-1_amd64.deb
 ```
 
 ##### 3. Unzip the 'chef-repo' directory from your Chef Server starter kit into the home directory of your Chef workstation machine (Machine 1).
@@ -54,7 +55,7 @@ sudo dpkg -i chefdk_1.1.16-1_amd64.deb
 ## Prepare Chef Server for ArcGIS Enterprise Deployment
 
 ##### 1. Copy cookbooks onto your Chef workstation machine.
-[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```C:\chef-repo\cookbooks``` directory on your Chef workstation machine.
+[Download the cookbooks and roles zip files](https://github.com/Esri/arcgis-cookbook/releases) corresponding to your version of ArcGIS Enterprise. Unzip the contents of the cookbooks file into the ```~/chef-repo/cookbooks``` directory on your Chef workstation machine.
 
 ##### 2. Upload cookbooks to the Chef server. Run the command below.
 
@@ -91,10 +92,10 @@ sudo chmod -R 777 /gisdata/arcgisserver
 ##### 2. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
 Switch back to your Chef workstation machine.
 
-A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Run the following command, with some changes: Replace ```HOST2PRIVATEIP``` and ```ssh_key``` in the command below with those specific to your deployment. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; Esri recommends using any version between 12.6 and 13.8. 
+A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Run the following command, with some changes: Replace ```HOST2PRIVATEIP``` and ```ssh_key``` in the command below with those specific to your deployment. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; recommended versions can be found in the [Esri-cookbooks-and-Chef-Infra-client-version-compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) wiki page. 
 
    ```
-knife bootstrap HOST2PRIVATEIP -N baseenterprise -i ~/.ssh/ssh_key.pem -x ubuntu --sudo  --bootstrap-version '13.8.0'
+knife bootstrap HOST2PRIVATEIP -N baseenterprise -i ~/.ssh/ssh_key.pem -x ubuntu --sudo  --bootstrap-version '15.14.0'
    ```
 
 ```HOST2PRIVATEIP``` refers to the private IP address of Machine 2. ```ssh_key``` refers to the SSH key used to connect with Machine 2.
@@ -133,7 +134,7 @@ Update values for nodes like ```REPOMACHINEIP```, ```yourdomainname```, file pat
 Run the following command, replacing the ```HOST3PRIVATEIP``` and ```ssh_key``` parameters with your own as with the previous machine.
 
    ```
-knife bootstrap HOST3PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
+knife bootstrap HOST3PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '15.14.0'
   ```
 
 ##### 2. Modify node values in the file ```~/chef-repo/roles/bds.json'``` available on your Chef workstation machine with values specific to your deployment, and upload it to the Chef server.
@@ -178,7 +179,7 @@ sudo chmod -R 777 /gisdata/arcgisserver
 As before, substitute the sample parameters for your own, specific to Machine 4, and run the command.
 
    ```
-   knife bootstrap HOST4PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
+   knife bootstrap HOST4PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '15.14.0'
    ```
 
 ##### 3. Modify node values in the ```~/chef-repo/roles/fileserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
@@ -215,7 +216,7 @@ After the Chef run finishes, a file server is configured on Machine 4, as depict
 Run the following command, replacing the sample parameters with your own as before.
 
    ```
-   knife bootstrap HOST5PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '13.8.0'
+   knife bootstrap HOST5PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '15.14.0'
    ```
 
 ##### 2. Modify node values in the ```~/chef-repo/roles/gaserver.json``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
