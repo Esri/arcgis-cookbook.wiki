@@ -79,19 +79,7 @@ Edit this file in any editor. The file has a number of sample values meant to be
 
 ## Install Base ArcGIS Enterprise (baseenterprise node)
 
-##### 1. Create content directories on your base ArcGIS Enterprise node (Machine 2).
-SSH into Machine 2. Run the command below to create content directories.
-
-```
-sudo mkdir /gisdata/arcgisportal -p
-sudo chmod -R 777 /gisdata/arcgisportal
-sudo mkdir /gisdata/arcgisdatastore -p
-sudo chmod -R 777 /gisdata/arcgisdatastore
-sudo mkdir /gisdata/arcgisserver -p
-sudo chmod -R 777 /gisdata/arcgisserver
-```
-
-##### 2. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
+##### 1. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
 Switch back to your Chef workstation machine.
 
 A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Run the following command, with some changes: Replace ```HOST2PRIVATEIP``` and ```ssh_key``` in the command below with those specific to your deployment. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; recommended versions can be found in the [Esri-cookbooks-and-Chef-Infra-client-version-compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) wiki page. 
@@ -102,7 +90,7 @@ knife bootstrap HOST2PRIVATEIP -N baseenterprise -i ~/.ssh/ssh_key.pem -x ubuntu
 
 ```HOST2PRIVATEIP``` refers to the private IP address of Machine 2. ```ssh_key``` refers to the SSH key used to connect with Machine 2.
 
-##### 3. Modify the ```~/chef-repo/roles/baseenterprise.json``` file on your Chef workstation machine.
+##### 2. Modify the ```~/chef-repo/roles/baseenterprise.json``` file on your Chef workstation machine.
 Update values for nodes like ```REPOMACHINEIP```, ```yourdomainname```, file paths, user names, and passwords, and upload it to the Chef server.   
 
    ```
@@ -168,15 +156,7 @@ After the Chef run finishes, a spatiotemporal big data store is installed on Mac
 
 Most organizations probably already have a file server in place. If you do, then you can use your existing file server by providing its file path to the GeoAnalytics Server you set up. Refer to the Chef parameter list on how to define it. The following steps are just an example to configure a file server for you if you don’t already have one.  
 
-##### 1. Create content directories on the file server node (Machine 4).
-SSH into Machine 4. Run the command below to create content directories.
-
-  ```
-sudo mkdir /gisdata/arcgisserver -p
-sudo chmod -R 777 /gisdata/arcgisserver
-  ```
-
-##### 2. Bootstrap the File Server node (Machine 4).
+##### 1. Bootstrap the File Server node (Machine 4).
 
 As before, substitute the sample parameters for your own, specific to Machine 4, and run the command.
 
@@ -184,7 +164,7 @@ As before, substitute the sample parameters for your own, specific to Machine 4,
    knife bootstrap HOST4PRIVATEIP -N bds-i ~/.ssh/ssh_key.pem -x ubuntu --sudo --bootstrap-version '15.14.0'
    ```
 
-##### 3. Modify node values in the ```~/chef-repo/roles/fileserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
+##### 2. Modify node values in the ```~/chef-repo/roles/fileserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
 
 
   ```
@@ -275,7 +255,7 @@ You can verify deployments by accessing the URLs in format `https://yourdomainna
    knife ssh 'cleanarcgisenterprise' 'sudo chef-client' -i ~/.ssh/ssh_key.pem -x ubuntu
    ```
 
-   The Chef run takes about 30 minutes. After the Chef run finishes, all ArcGIS software will be uninstalled from respective nodes. This will also clean up content directories like arcgisserver, arcgisportal, and arcgisdatastore.
+After the Chef run finishes, all ArcGIS software will be uninstalled from respective nodes. This will also clean up content directories like arcgisserver, arcgisportal, and arcgisdatastore.
 
 ### Production Deployment workflow
 
