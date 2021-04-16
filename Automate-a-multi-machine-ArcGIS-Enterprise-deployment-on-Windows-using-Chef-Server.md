@@ -6,7 +6,7 @@ Note: The main goal of this workflow is to demonstrate the deployment *process*.
 
 ### Before beginning this workflow, we have:
 * Five Windows machines in the same domain with access to the internet. 
-* Setups for ArcGIS Enterprise. Note the name of your file. For setup files named "Setup.exe," you should define them in the JSON configuration files using the `setups` variable; setup files named in a format such as "ArcGIS_Server_1061_163983.exe" are self-extracting and should be defined using the `setups_archive` variable.
+* Setups for ArcGIS Enterprise. Note the name of your file. For setup files named "Setup.exe," you should define them in the JSON configuration files using the `setups` variable; setup files named in a format such as "ArcGIS_Server_Windows_1081_175203.exe" are self-extracting and should be defined using the `setups_archive` variable.
 * Software authorization files for ArcGIS Enterprise (Portal for ArcGIS and ArcGIS GIS Server) and for ArcGIS GeoAnalytics Server. All software and authorization files should be for the same version.
 * A SSL certificate file for the domain name of the base ArcGIS Enterprise machine.
 * Starter Kit for Chef Server. See the options below under *Prepare Chef Server*.
@@ -49,7 +49,7 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 
 ##### 1. Log in to the Chef workstation machine (Machine 1) with Remote Desktop.
 
-##### 2. On the Chef workstation machine, [install ChefDK](https://docs.chef.io/install_dk.html).
+##### 2. On the Chef workstation machine, [install Chef Workstation](https://docs.chef.io/workstation/install_workstation/#windows-install).
 
 ##### 3. Unzip the 'chef-repo' directory from your Chef Server starter kit into your C:\ drive.
 * On the Chef Workstation machine, unzip the starter kit ```starter-kit.zip``` 
@@ -58,25 +58,19 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 ##### 4. Configure your SSH key: 
 * Copy your SSH key and paste it inside folder ```C:\chef-repo\.chef```.
 
-##### 6. Start the ChefDK PowerShell console.
+##### 6. Start the CW PowerShell console.
+
+- Double click the Desktop Shortcut `CW PowerShell`
+- or click Windows button and start `CW PowerShell`
+
+##### 7. In the CW PowerShell console, change the current directory to C:\chef-repo.
+
+##### 8. Retrieve your server certificate and verify your workstation can communicate with the Chef server:
 
    ```
-   Click Windows button and start 'Chef Development Kit'.   
-   ```
-##### 7. In the PowerShell console, change the current directory to C:\chef-repo.
-
-##### 8. Install the knife-windows plugin using command below:
-
-   ```
-   chef gem install knife-windows
-   ```
-
-##### 9. Retrieve your server certificate and verify your workstation can communicate with the Chef server:
-
-   ```
-   cmd.exe /c "knife ssl fetch"
-   cmd.exe /c "knife ssl check"
-   cmd.exe /c "knife client list"
+   knife ssl fetch
+   knife ssl check
+   knife client list
    ```
 
 ## Prepare Chef Server for ArcGIS Enterprise Deployment
@@ -87,7 +81,7 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 ##### 2. Upload cookbooks to the Chef server. Run the command below in the PowerShell console.
 
    ```
-   cmd.exe /c "knife cookbook upload --all"
+   knife cookbook upload --all
    ```
 
 ##### 3. Copy the 'roles' and 'environments' folders on your Chef workstation machine.
@@ -99,16 +93,16 @@ Open the file in a text editor like Notepad++. The file has a number of sample v
 ##### 5. Upload the 'demo' environment to the Chef server.  
 
    ```
-   cmd.exe /c "knife upload environments\demo.json"
+   knife upload environments\demo.json
    ```
 
 ## Install Base ArcGIS Enterprise (baseenterprise node)
 
 ##### 1. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
-A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME2 with system/host name of your Machine 2. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; Esri recommends using any version between 12.6 and 13.8. 
+A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME2 with system/host name of your Machine 2. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; recommended versions can be found in the [Esri-cookbooks-and-Chef-Infra-client-version-compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) wiki page. 
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 2. _password_ refers to the password of your Windows administrator user.
@@ -117,27 +111,27 @@ _username_ refers to the local or domain Windows administrator user available on
 Update values for nodes like REPOMACHINE, yourdomainname, file paths, user names, and passwords, and upload it to the Chef server.   
 
    ```
-   cmd.exe /c "knife upload roles\baseenterprise.json"
+   knife upload roles\baseenterprise.json
    ``` 
 
 ##### 3. Set the role of 'baseenterprise' node to 'baseenterprise.'
 
    ```
-   cmd.exe /c "knife node run_list set baseenterprise 'role[baseenterprise]'"
+   knife node run_list set baseenterprise 'role[baseenterprise]'
    ```
 
 ##### 4. Set the environment of 'baseenterprise' node to 'demo.'
 
    ```
-   cmd.exe /c "knife node environment set baseenterprise demo"
+   knife node environment set baseenterprise demo
    ```
 
 ##### 5. Run chef-client on nodes in the 'baseenterprise' role. Replace _username_ and _password_ as mentioned in step 1.
 
    ```
-   cmd.exe /c "knife winrm 'role:baseenterprise' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'"
+   knife winrm 'role:baseenterprise' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'
    ```
-   The Chef run takes about 80 minutes. After the Chef run finishes, you have Portal, Server and Data Store installed on Machine 2 with the appropriate configuration, as depicted in the above architecture diagram. You can access your ArcGIS Enterprise portal using the URL format `https://<yourdomainname>/portal/home`.
+   The Chef run can take around 1-2 hours. After the Chef run finishes, you have Portal, Server and Data Store installed on Machine 2 with the appropriate configuration, as depicted in the above architecture diagram. You can access your ArcGIS Enterprise portal using the URL format `https://<yourdomainname>/portal/home`.
 
 ## Install Spatiotemporal Big Data Store (bds node)
 
@@ -146,7 +140,7 @@ Update values for nodes like REPOMACHINE, yourdomainname, file paths, user names
 Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME3 with system/host name of Machine 3.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
   ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 3. _password_ refers to the password of your Windows administrator user.
@@ -154,24 +148,24 @@ _username_ refers to the local or domain Windows administrator user available on
 ##### 2. Modify node values in the file ```'C:\chef-repo\roles\bds.json'``` available on your Chef workstation machine with values specific to your deployment, and upload it to the Chef server.
 
    ```
-   cmd.exe /c "knife upload roles\bds.json"
+   knife upload roles\bds.json
    ``` 
    
 ##### 3. Set the role of the big data store node to 'bds.'
 
    ```
-   cmd.exe /c "knife node run_list set bds 'role[bds]'"
+   knife node run_list set bds 'role[bds]'
    ```
 ##### 4. Set the environment of the big data store node to 'demo.'
 
    ```
-   cmd.exe /c "knife node environment set bds demo"
+   knife node environment set bds demo
    ```
 
 ##### 5. Run chef client on nodes in the 'bds' role. Replace _username_ and _password_ as mentioned in step 1.
 
    ```
-   cmd.exe /c "knife winrm 'role:bds' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'"
+   knife winrm 'role:bds' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'
    ```
 
 After the Chef run finishes, a spatiotemporal big data store is installed on Machine 3 and registered with the ArcGIS Server installed on Machine 2, as depicted in the architecture diagram. 
@@ -185,7 +179,7 @@ Most organizations probably already have a file server in place. If you do, then
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME4 with system/host name of Machine 4.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+   knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
@@ -193,26 +187,26 @@ _username_ refers to the local or domain Windows administrator user available on
 ##### 2. Modify node values in ```'C:\chef-repo\roles\fileserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
 
 
-  ```
-   cmd.exe /c "knife upload roles\fileserver.json"
+   ```
+   knife upload roles\fileserver.json
    ``` 
  
 ##### 3. Set the role of the file server node to 'fileserver.'
 
    ```
-   cmd.exe /c "knife node run_list set fileserver 'role[fileserver]"
+   knife node run_list set fileserver 'role[fileserver]
    ```
 
 ##### 4. Set the environment of the file server node to 'demo.'
 
    ```
-   cmd.exe /c "knife node environment set fileserver demo"
+   knife node environment set fileserver demo
    ```
 
 ##### 5. Run chef-client on nodes in the 'fileserver' role. Replace _username_ and _password_ as mentioned in step 1.
 
    ```
-   cmd.exe /c "knife winrm 'fileserver' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'"
+   knife winrm 'fileserver' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'
    ```
 
 After the Chef run finishes, a file server is configured on Machine 4, as depicted in the architecture diagram. 
@@ -224,33 +218,33 @@ After the Chef run finishes, a file server is configured on Machine 4, as depict
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME5 with system/host name of Machine 5.  
 
    ```
-   cmd.exe /c "knife bootstrap windows winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret"
+  knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
 
 ##### 2. Modify node values in ```'C:\chef-repo\roles\gaserver.json'``` file on your Chef workstation machine with values specific to your deployment and upload them to the Chef server. 
 
-  ```
-   cmd.exe /c "knife upload roles\gaserver.json"
+   ```
+   knife upload roles\gaserver.json
    ``` 
  
 ##### 3. Set the roles of the primary GeoAnalytics Server node to 'gaserver'. 
 
    ```
-   cmd.exe /c "knife node run_list set gaserver 'role[gaserver]'"
+   knife node run_list set gaserver 'role[gaserver]'
    ```
 
 ##### 4. Set the environment of the primary GeoAnalytics Server node to 'demo'.
 
    ```
-   cmd.exe /c "knife node environment set gaserver demo"
+   knife node environment set gaserver demo
    ```
 
 ##### 5. Run chef-client on nodes in the 'gaserver' role. Replace _username_ and _password_ as mentioned in step 1.
 
    ```
-   cmd.exe /c "knife winrm 'gaserver' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'"
+   knife winrm 'gaserver' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'
    ```
 
 After the Chef run finishes, ArcGIS Server is installed on Machine 5, as depicted in the architecture diagram. 
@@ -262,26 +256,26 @@ You can verify deployments by accessing URLs `https://yourdomainname/portal` and
 ##### 1. Modify ```'C:\chef-repo\roles\cleanarcgisenterprise.json'``` file on your Chef workstation,and upload it to your Chef server.
 
    ```
-   cmd.exe /c "knife upload roles\cleanarcgisenterprise.json"
+   knife upload roles\cleanarcgisenterprise.json
    ``` 
 
 ##### 2. Set the role of all above created nodes to 'cleanarcgisenterprise'.
 
    ```
-   cmd.exe /c "knife node run_list set baseenterprise 'role[cleanarcgisenterprise]'"
-   cmd.exe /c "knife node run_list set fileserver 'role[cleanarcgisenterprise]'"
-   cmd.exe /c "knife node run_list set gaserver 'role[cleanarcgisenterprise]'"
-   cmd.exe /c "knife node run_list set bds 'role[cleanarcgisenterprise]'"
+   knife node run_list set baseenterprise 'role[cleanarcgisenterprise]'
+   knife node run_list set fileserver 'role[cleanarcgisenterprise]'
+   knife node run_list set gaserver 'role[cleanarcgisenterprise]'
+   knife node run_list set bds 'role[cleanarcgisenterprise]'
 
    ```
 
 ##### 3. Run chef-client on the nodes identified with the 'cleanarcgisenterprise' role.
 
    ```
-   cmd.exe /c "knife winrm 'role:cleanarcgisenterprise' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'"
+   knife winrm 'role:cleanarcgisenterprise' 'chef-client' --winrm-shell elevated -x 'username' -P 'password'
    ```
 
-   The Chef run takes about 30 minutes. After the Chef run finishes, ArcGIS Server, Portal for ArcGIS, ArcGIS Data Store, and ArcGIS Web Adaptor for IIS will be uninstalled from respective nodes. It also cleans up content directories like arcgisserver, arcgisportal and arcgisdatastore.
+   After the Chef run finishes, ArcGIS Server, Portal for ArcGIS, ArcGIS Data Store, and ArcGIS Web Adaptor for IIS will be uninstalled from respective nodes. It also cleans up content directories like arcgisserver, arcgisportal and arcgisdatastore.
 
 ### Production Deployment workflow
 
@@ -294,10 +288,10 @@ The above workflow was designed to make the deployment process easier to underst
 A sample PowerShell script would be:
 
 ```
-knife bootstrap windows winrm HOSTNAME2 -U 'AVWORLD\USER' -P 'password' --node-name baseenterprise --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME3 -U 'AVWORLD\USER' -P 'password' --node-name bds --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME4 -U 'AVWORLD\USER' -P 'password' --node-name fileserver --bootstrap-version '13.8.0' --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
-knife bootstrap windows winrm HOSTNAME5 -U 'AVWORLD\USER' -P 'password' --node-name gaserver --bootstrap-version '13.8.0'  --secret-file C:/chef-repo/.chef/encrypted_data_bag_secret
+knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
 
 knife upload roles\baseenterprise.json
 knife upload roles\bds.json
@@ -314,8 +308,8 @@ knife node environment set bds demo
 knife node environment set fileserver demo
 knife node environment set gaserver demo
 
-knife winrm 'role:baseenterprise' 'chef-client' --winrm-shell elevated -x 'AVWORLD\USER' -P 'password'
-knife winrm 'role:bds' 'chef-client' --winrm-shell elevated -x 'AVWORLD\USER' -P 'password'
-knife winrm 'role:fileserver' 'chef-client' --winrm-shell elevated -x 'AVWORLD\USER' -P 'password'
-knife winrm 'role:gaserver' 'chef-client' --winrm-shell elevated -x 'AVWORLD\USER' -P 'password'
+knife winrm 'role:baseenterprise' 'chef-client' --winrm-shell elevated -x 'DOMAIN\USER' -P 'password'
+knife winrm 'role:bds' 'chef-client' --winrm-shell elevated -x 'DOMAIN\USER' -P 'password'
+knife winrm 'role:fileserver' 'chef-client' --winrm-shell elevated -x 'DOMAIN\USER' -P 'password'
+knife winrm 'role:gaserver' 'chef-client' --winrm-shell elevated -x 'DOMAIN\USER' -P 'password'
 ```
