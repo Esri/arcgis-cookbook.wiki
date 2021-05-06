@@ -1,4 +1,5 @@
 ### Quick Links
+[ArcGIS Enterprise Chef Deployment Templates](https://github.com/Esri/arcgis-cookbook/wiki/ArcGIS-Enterprise-Chef-Deployment-Templates)
 
 [ArcGIS Chef Cookbooks Docs](https://esri.github.io/arcgis-cookbook/)
 
