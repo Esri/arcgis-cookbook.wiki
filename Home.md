@@ -19,6 +19,16 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-notebooks cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90notebooks-Cookbook-Recipes)
 - [arcgis-mission cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90mission-Cookbook-Recipes)
 
+## Templates
+* [arcgis-enterprise-base](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-enterprise-base/10.9) -- Creates a [base ArcGIS Enterprise deployment](https://enterprise.arcgis.com/en/get-started/latest/windows/base-arcgis-enterprise-deployment.htm). 
+* [arcgis-datastore](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-datastore/10.9) -- Use this template to deploy and configure different [ArcGIS Data Store types](https://enterprise.arcgis.com/en/portal/latest/administer/windows/what-is-arcgis-data-store.htm).
+* [arcgis-egdb](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-egdb/10.9) -- Lets you to create [enterprise geodatabases](https://enterprise.arcgis.com/en/server/latest/manage-data/windows/enterprise-geodatabases-and-arcgis-enterprise.htm) and register them with an ArcGIS Server site.
+* [arcgis-geoevent](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-geoevent-server/10.9) -- Creates an [ArcGIS GeoEvent Server](https://enterprise.arcgis.com/en/geoevent/) deployment. This template also lets you federate the GeoEvent site with an ArcGIS Enterprise deployment.
+* [arcgis-mission-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-mission-server/10.9) -- Deploys [ArcGIS Mission Server](https://enterprise.arcgis.com/en/mission/) and federates it with an ArcGIS Enterprise deployment.
+* [arcgis-notebook-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-notebook-server/10.9) -- Deploys [ArcGIS Notebook Server](https://enterprise.arcgis.com/en/notebook/) with an ArcGIS Enterprise deployment.
+* [arcgis-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-server/10.9) -- Creates any of the following ArcGIS Server sites and federates them with an ArcGIS Enterprise deployment: GIS Server, ArcGIS GeoAnalytics Server, Raster Analytics Server, Image Server.
+* [arcgis-portal](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-portal/10.9) -- Deploys [Portal for ArcGIS](https://enterprise.arcgis.com/en/portal/).
+
 ## Tutorials
 - [Deploy a base ArcGIS Enterprise deployment on a single machine](https://github.com/Esri/arcgis-cookbook/wiki/Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
 - [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](https://github.com/Esri/arcgis-cookbook/wiki/Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
