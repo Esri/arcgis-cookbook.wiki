@@ -1,6 +1,6 @@
 *arcgis-egdb* cookbook  creates enterprise geodatabases in SQL Server or PostgreSQL DBMS and registers them with ArcGIS Server.
 
-Brief descriptions of arcgis-egdb cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/esri/arcgis-cookbook/tree/master/cookbooks/arcgis-egdb/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-egdb cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/blob/master/cookbooks/arcgis-egdb/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 ### default
 Creates EGDBs and registers them with ArcGIS Server.
@@ -9,14 +9,14 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.7",
+    "version": "10.9",
     "server": {
       "private_url": "https://domain.com:6443/arcgis",
       "admin_username": "admin",
       "admin_password": "changeit"
     },
     "python": {
-      "runtime_environment": "C:\\Python27\\ArcGISx6410.7"
+      "runtime_environment": "C:\\Python27\\ArcGISx6410.9"
     },
     "misc": {
       "scripts_dir": "C:\\chef\\misc_scripts"
@@ -24,7 +24,7 @@ Attributes used by the recipe:
     "egdb": {
       "engine": "postgres",
       "endpoint": "xxx.cluster-yyy.us-east-2.rds.amazonaws.com",
-      "keycodes": "C:\\Program Files\\ESRI\\License10.7\\sysgen\\keycodes",
+      "keycodes": "C:\\Program Files\\ESRI\\License10.9\\sysgen\\keycodes",
       "postgresbin" : "C:\\Program Files\\ArcGIS\\DataStore\\framework\\runtime\\pgsql\\bin",
       "master_username": "EsriRDSAdmin",
       "master_password": "changeit",
@@ -55,7 +55,7 @@ Attributes used by the recipe:
   "arcgis": {
     "run_as_user": "arcgis",
     "python": {
-      "runtime_environment": "C:\\Python27\\ArcGISx6410.7"
+      "runtime_environment": "C:\\Python27\\ArcGISx6410.9"
     },
     "misc": {
       "scripts_dir": "C:\\chef\\misc_scripts"
@@ -63,7 +63,7 @@ Attributes used by the recipe:
     "egdb": {
       "engine": "postgres",
       "endpoint": "xxx.cluster-yyy.us-east-2.rds.amazonaws.com",
-      "keycodes": "C:\\Program Files\\ESRI\\License10.7\\sysgen\\keycodes",
+      "keycodes": "C:\\Program Files\\ESRI\\License10.9\\sysgen\\keycodes",
       "postgresbin" : "C:\\Program Files\\ArcGIS\\DataStore\\framework\\runtime\\pgsql\\bin",
       "master_username": "EsriRDSAdmin",
       "master_password": "changeit",
@@ -94,14 +94,14 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "python": {
-      "runtime_environment": "C:\\Python27\\ArcGISx6410.7"
+      "runtime_environment": "C:\\Python27\\ArcGISx6410.9"
     },
     "misc": {
       "scripts_dir": "C:\\chef\\misc_scripts"
     },
     "egdb": {
       "endpoint": "xxx.cluster-yyy.us-east-2.rds.amazonaws.com",
-      "keycodes": "C:\\Program Files\\ESRI\\License10.7\\sysgen\\keycodes",
+      "keycodes": "C:\\Program Files\\ESRI\\License10.9\\sysgen\\keycodes",
       "master_username": "EsriRDSAdmin",
       "master_password": "changeit",
       "db_username": "sde",
