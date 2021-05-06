@@ -1,6 +1,6 @@
 *arcgis-pro* cookbook is used to install, authorize and configure ArcGIS Pro.
 
-Brief descriptions of arcgis-pro cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-pro/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-pro cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/blob/master/cookbooks/arcgis-pro/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 ### default
 Installs and authorizes ArcGIS Pro.
@@ -10,14 +10,14 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-     "version": "2.4",
-     "authorization_file_version": "10.7",
-     "setup": "C:\\ArcGIS\\ArcGIS Pro 2.4\\ArcGISPro\\ArcGISPro.msi",
+     "version": "2.7",
+     "authorization_file_version": "10.8",
+     "setup": "C:\\ArcGIS\\ArcGIS Pro 2.7\\ArcGISPro\\ArcGISPro.msi",
      "allusers": 1,
      "authorization_type": "SINGLE_USE",
      "software_class": "Professional",  
      "portal_list": "https://domain.com/portal",
-     "authorization_file": "C:\\ArcGIS\\10.7\\Authorization_Files\\arcgispro.prvc"    
+     "authorization_file": "C:\\ArcGIS\\10.8\\Authorization_Files\\Pro_AdvancedSU.prvc"    
     }
   },
   "run_list": [
@@ -33,9 +33,9 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-     "version": "2.4",
-     "setup": "C:\\ArcGIS\\ArcGIS Pro 2.4\\ArcGISPro\\ArcGISPro.msi",
-     "allusers": 2  
+     "version": "2.7",
+     "setup": "C:\\ArcGIS\\ArcGIS Pro 2.7\\ArcGISPro\\ArcGISPro.msi",
+     "allusers": 1  
     }
   },
   "run_list": [
@@ -52,7 +52,7 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-      "version": "2.4"
+      "version": "2.7"
     }
   },
   "run_list":[
