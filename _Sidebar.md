@@ -2,7 +2,9 @@
 
 [ArcGIS Chef Cookbooks Docs](https://esri.github.io/arcgis-cookbook/)
 
-[Chef Client 14.14.29](https://downloads.chef.io/products/infra/stable?v=14.14.29)
+[Cinc Client](https://cinc.sh/)
+
+[Chef Client](https://downloads.chef.io/tools/infra-client)
 
 [ArcGIS Chef Cookbook Releases](https://github.com/Esri/arcgis-cookbook/releases)
 
