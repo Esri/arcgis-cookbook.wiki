@@ -21,12 +21,20 @@ Attributes used by the recipe:
             "key":"<arcgis_online_token>"
          },
          "files":{
-            "ArcGIS_DataStore_10124.exe":{
-               "subfolder":"software/arcgis_daily/10.7"
+            "ArcGIS_DataStore_Windows_109_177788.exe":{
+               "subfolder":"10.9/setups"
             },
-            "ArcGIS_Server_10124.exe":{
-               "subfolder":"software/arcgis_daily/10.7",
-               "checksum":"7CDD2B78BA2C49D4C81882E6211EDCB1BAFCD8BBE64BDF89C2D538BF48F3CDDD"
+            "ArcGIS_Server_Windows_109_177775.exe":{
+               "subfolder":"10.9/setups"
+            },
+            "Portal_for_ArcGIS_Windows_109_177786.exe": {
+              "subfolder": "10.9/setups"
+            },
+            "Portal_for_ArcGIS_Web_Styles_Windows_109_177787.exe": {
+              "subfolder": "10.9/setups"
+            },
+            "ArcGIS_Web_Adaptor_for_Microsoft_IIS_109_177789.exe": {
+              "subfolder": "10.9/setups"
             }
          }
       }
@@ -53,24 +61,23 @@ Attributes used by the recipe:
             "aws_access_key":"<access_key>",
             "aws_secret_access_key":"<secret_key>"
          },
-         "files":{
-           "ArcGIS_DataStore_Linux_107_167719.tar.gz": {
-             "subfolder": "10450/setups",
-             "checksum": "A8DBE53A19838120ED99D352654174B37B31163E173AD0D26B47A15872E4245C"
-           },
-           "ArcGIS_Server_Linux_107_167707.tar.gz": {
-             "subfolder": "10450/setups",
-             "checksum": "350B985F8CF900A27C0043561CFA092930A1CCA2352A1DECABA4DD378ECA1492"
-            },
-            "Portal_for_ArcGIS_Linux_107_167718.tar.gz": {
-              "subfolder": "10450/setups",
-              "checksum": "12E362E7542EF1BB3EB04E605BB99F1B1D181644C4E7C6C2B19B6601AF50595B"
-            },
-            "Web_Adaptor_Java_Linux_107_167720.tar.gz": {
-              "subfolder": "10450/setups",
-              "checksum": "F0773EE8BFF83FFFB40FB0AF232BCB988BCF49B4491A1BAD6F8852F71AA7B3A6"
-            }
-         }
+         "files": {
+          "ArcGIS_Server_Linux_109_177864.tar.gz": {
+            "subfolder": "10.9/setups"
+          },
+          "Portal_for_ArcGIS_Linux_109_177885.tar.gz": {
+            "subfolder": "10.9/setups"
+          },
+          "Portal_for_ArcGIS_Web_Styles_Linux_109_177886.tar.gz": {
+            "subfolder": "10.9/setups"
+          },
+          "ArcGIS_DataStore_Linux_109_177887.tar.gz": {
+            "subfolder": "10.9/setups"
+          },
+          "ArcGIS_Web_Adaptor_Java_Linux_109_177888.tar.gz": {
+            "subfolder": "10.9/setups"
+          }
+        }
       }
    },
    "run_list":[
