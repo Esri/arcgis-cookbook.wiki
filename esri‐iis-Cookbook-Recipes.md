@@ -1,6 +1,6 @@
 *esri-iis* cookbook enables IIS features required by ArcGIS Web Adaptor (IIS) and configures HTTPS binding.
 
-Brief descriptions of esri-iis cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/esri-iis/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of esri-iis cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/blob/master/cookbooks/esri-iis/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 ### default
 Enables IIS features required by ArcGIS Web Adaptor (IIS) and configures HTTPS binding.
