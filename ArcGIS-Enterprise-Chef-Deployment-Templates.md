@@ -15,7 +15,7 @@ The following are the ArcGIS 10.9 deployment templates:
 
 The deployment templates' JSON files can be used out-of-the-box with Chef Zero (a.k.a Chef Solo) or Chef Server because the templates define the run lists and attributes for ArcGIS Enterprise machine roles. The Chef Server approach is preferred in large deployments, whereas the Chef Zero approach is more favorable in single machine or smaller deployments. In any case, [Chef Infra Client](https://docs.chef.io/chef_install_script/) or [Cinc Client](https://cinc.sh/start/client/) must be installed on each machine. The template's README files list the recommended Chef/CINC versions (the versions templates were tested with). Follow Chef Infra Client or Cinc Client installation guides for specific instructions.
 
-The deployment templates along with all the required Chef cookbooks are included in .zip and .tar.gz archives of ArcGIS Chef Cookbooks releases: [arcgis-3.7.0-cookbooks.zip](https://github.com/Esri/arcgis-cookbook/releases/download/v3.7.0/arcgis-3.6.0-cookbooks.zip), [arcgis-3.7.0-cookbooks.tar.gz](https://github.com/Esri/arcgis-cookbook/releases/download/v3.7.0/arcgis-3.7.0-cookbooks.tar.gz). 
+The deployment templates along with all the required Chef cookbooks are included in .zip and .tar.gz archives of ArcGIS Chef Cookbooks releases: [arcgis-3.7.0-cookbooks.zip](https://github.com/Esri/arcgis-cookbook/releases/download/v3.7.0/arcgis-3.7.0-cookbooks.zip), [arcgis-3.7.0-cookbooks.tar.gz](https://github.com/Esri/arcgis-cookbook/releases/download/v3.7.0/arcgis-3.7.0-cookbooks.tar.gz). 
 
 For Chef Zero based deployments, extract the archive into a local directory on each machine, update the corresponding template JSON files, and run Chef/Cinc client in 'zero' mode. 
 
