@@ -1,6 +1,6 @@
 *arcgis-desktop* cookbook is used to install and configure ArcGIS Desktop and ArcGIS License Manager.
 
-Brief descriptions of arcgis-desktop cookbook recipes along with cookbook attributes are available at [README.md](https://github.com/Esri/arcgis-cookbook/tree/master/cookbooks/arcgis-desktop/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
+Brief descriptions of arcgis-desktop cookbook recipes along with cookbook attributes are available at [README.md](https://devtopia.esri.com/WebGIS/arcgis-automation/tree/master/cookbooks/arcgis-desktop/README.md). This page provides  more detailed descriptions of the recipes and specifies attributes used by each recipe.
 
 Some cookbook attributes are not used directly by the recipes but used to set the default values for other attributes. For example, node['arcgis']['version'] attribute affects default values of node['arcgis']['...']['product_code'] attributes.
 
@@ -11,21 +11,21 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
+    "version": "10.8.1",
     "desktop": {
-      "setup": "C:\\ArcGIS\\10.5\\Desktop\\Setup.exe",
+      "setup": "C:\\ArcGIS\\10.8.1\\Desktop\\Setup.exe",
       "install_dir": "C:\\Program Files (x86)\\ArcGIS",
-      "authorization_file": "C:\\ArcGIS\\10.5\\Authorization_Files\\Server.prvc",
-      "authorization_file_version": "10.5",
+      "authorization_file": "C:\\ArcGIS\\10.8\\Authorization_Files\\DTBasic.prvc",
+      "authorization_file_version": "10.8",
       "install_features": "ALL",
       "software_class": "Viewer",
       "seat_preference": "Fixed",
       "desktop_config": true,
       "modifyflexdacl": false
+    },
+    "python": {
+      "install_dir": "C:\\Python27"
     }
-  },
-  "python": {
-    "install_dir": "C:\\Python27"
   },
   "run_list":[
     "recipe[arcgis-desktop]"
@@ -57,15 +57,20 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
     "run_as_user": "arcgis",
+    "repository": {
+       "archives": "C:\\Software\\Esri",
+       "setups": "C:\\Software\\Setups" 
+    },
     "licensemanager": {
-      "setup": "C:\\ArcGIS\\10.5\\LicenseManager\\Setup.exe",
+      "version": "2020.1",
+      "setup_archive": "C:\\Software\\Esri\\ArcGIS_License_Manager_Windows_2020_1_176572.exe",
+      "setup": "C:\\Software\\Setups\\License Manager 2020.1\\LicenseManager\\Setup.exe",
       "install_dir": "C:\\Program Files (x86)\\ArcGIS"
+    },
+    "python": {
+      "install_dir": "C:\\Python27"
     }
-  },
-  "python": {
-    "install_dir": "C:\\Python27"
   },
   "run_list":[
     "recipe[arcgis-desktop::licensemanager]"
@@ -82,12 +87,12 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
+    "version": "10.8.1",
     "desktop": {
-      "lp-setup": "C:\\ArcGIS\\10.5\\Desktop\\Japanese\\Setup.exe"
+      "lp-setup": "C:\\ArcGIS\\10.8.1\\Desktop\\Japanese\\Setup.exe"
     },
     "licensemanager": {
-      "lp-setup": "C:\\ArcGIS\\10.5\\LicenseManager\\Japanese\\Setup.exe"
+      "lp-setup": "C:\\ArcGIS\\10.8.1\\LicenseManager\\Japanese\\Setup.exe"
     }
   },
   "run_list":[
@@ -105,7 +110,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "10.5",
+    "version": "10.8.1",
     "run_as_user": "arcgis",
     "desktop": {
       "install_dir": "C:\\Program Files (x86)\\ArcGIS"
