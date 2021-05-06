@@ -20,6 +20,7 @@ Welcome to the ArcGIS Chef Cookbooks wiki!
 - [arcgis-mission cookbook recipes](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90mission-Cookbook-Recipes)
 
 ## Templates
+* [General info](https://github.com/Esri/arcgis-cookbook/wiki/ArcGIS-Enterprise-Chef-Deployment-Templates).
 * [arcgis-enterprise-base](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-enterprise-base/10.9) -- Creates a [base ArcGIS Enterprise deployment](https://enterprise.arcgis.com/en/get-started/latest/windows/base-arcgis-enterprise-deployment.htm). 
 * [arcgis-datastore](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-datastore/10.9) -- Use this template to deploy and configure different [ArcGIS Data Store types](https://enterprise.arcgis.com/en/portal/latest/administer/windows/what-is-arcgis-data-store.htm).
 * [arcgis-egdb](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-egdb/10.9) -- Lets you to create [enterprise geodatabases](https://enterprise.arcgis.com/en/server/latest/manage-data/windows/enterprise-geodatabases-and-arcgis-enterprise.htm) and register them with an ArcGIS Server site.
