@@ -99,14 +99,14 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
 7. Extract the contents of the cookbook tar file to `/opt/cinc`. The final folder structure should be `/opt/cinc/cookbooks`, `/opt/cinc/templates`, etc.
 8. Copy the file `/opt/cinc/templates/arcgis-enterprise-base/10.9/linux/arcgis-enterprise-primary.json` to `/opt/cinc`. 
 9. Edit the `arcgis-enterprise-primary.json` file in a text editor.
-   * arcgis.server.private_url - Change to the ArcGIS Server URL that will be used as the federated server admin URL.
-   * arcgis.server.web_context_url - Change to the ArcGIS Server web context URL that will be used for the federated server services URL. If you are using a reverse proxy, set this property to reverse proxy URL.
+   * arcgis.server.private_url - Change to the ArcGIS Server URL that will be used as the hosting server's admin URL.
+   * arcgis.server.web_context_url - Change to the ArcGIS Server web context URL that will be used for the hosting server's services URL. If you are using a reverse proxy, set this property to reverse proxy URL.
    * arcgis.server.admin_username - Change to the primary site administrator account user name.
    * arcgis.server.admin_password - Change to the primary site administrator account password.
    * arcgis.server.authorization_file - Change to the path to the ArcGIS Server role software authorization file.
    * arcgis.server.directories_root - Change to `/gisdata/arcgisserver`.
    * arcgis.server.config_store_connection_string - Change to `/gisdata/arcgisserver/config-store`.
-   * arcgis.server.system_properties.WebContextURL - Change to the ArcGIS Server web context URL that will be used for the federated server services URL. If you are using a reverse proxy, set this property to reverse proxy URL.
+   * arcgis.server.system_properties.WebContextURL - Change to the ArcGIS Server web context URL that will be used for the hosting server's services URL. If you are using a reverse proxy, set this property to reverse proxy URL.
    * arcgis.portal.admin_username - Change to the Portal for ArcGIS administrator account user name.
    * arcgis.portal.admin_password - Change to the Portal for ArcGIS administrator account password.
    * arcgis.portal.admin_email - Change to the Portal for ArcGIS administrator account e-mail address.
