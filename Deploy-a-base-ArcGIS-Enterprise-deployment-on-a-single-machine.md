@@ -76,7 +76,7 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
    * arcgis.iis.keystore_password - Change to the password for the SSL certificate file
 10. Start a command prompt window as administrator and run:
 
-    ```chef-client -z -j arcgis-enterprise-primary.json```
+    ```cinc-client -z -j arcgis-enterprise-primary.json```
 
 
 ## On Linux
@@ -122,10 +122,10 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
    * tomcat.keystore_password - Change to the password of the SSL certificate file.
 10. As a super user, run the following command:
 
-    ```chef-client -z -j arcgis-enterprise-primary.json```
+    ```cinc-client -z -j arcgis-enterprise-primary.json```
 
 ---
 
-After the chef-client run is completed, Portal for ArcGIS and ArcGIS Server will be available at `https://<domain name>/portal` and `https://<domain name>/server` URLs respectively.
+After the cinc-client run is completed, Portal for ArcGIS and ArcGIS Server will be available at `https://<domain name>/portal` and `https://<domain name>/server` URLs respectively.
 
 > See [ArcGIS Enterprise Chef Deployment Templates](https://github.com/Esri/arcgis-cookbook/wiki/ArcGIS-Enterprise-Chef-Deployment-Templates) for more information about deployment templates.
