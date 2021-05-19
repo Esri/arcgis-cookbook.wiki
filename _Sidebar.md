@@ -10,7 +10,7 @@
 
 </details>
 
-### [Deployment Templates](ArcGIS-Enterprise-Chef-Deployment-Templates)
+### [Templates](ArcGIS-Enterprise-Chef-Deployment-Templates)
 <details>
 <summary>Click to Expand</summary>
 
@@ -28,7 +28,7 @@
 
 </details>
 
-### [Cookbook Recipes](https://github.com/Esri/arcgis-cookbook/wiki#recipes)
+### [Recipes](https://github.com/Esri/arcgis-cookbook/wiki#recipes)
 <details>
 <summary>Click to Expand</summary>
 
@@ -52,7 +52,7 @@
 #### [ArcGIS Chef Cookbook Releases](https://github.com/Esri/arcgis-cookbook/releases)
 #### [Chef Client Compatibility Matrix](Esri-cookbooks-and-Chef-Infra-client-version-compatibility)
 
-### References
+### Reference
 
 #### [ArcGIS Enterprise Installation Guides](https://enterprise.arcgis.com/en/documentation/install/)
 #### [Chef Client](https://downloads.chef.io/tools/infra-client)
