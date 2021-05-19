@@ -61,5 +61,6 @@ In this workflow, you will use the ArcGIS Chef Cookbooks to upgrade an existing 
    * Linux: As the super user, run: 
 
      * `chef-client -z -j /var/chef/roles/arcgis-enterprise-upgr.json`
+---
 
 After the chef-client run completes, your ArcGIS Enterprise portal and hosting server will be available at the https://hostname.domain.com/portal and https://hostname.domain.com/server URLs, respectively.
