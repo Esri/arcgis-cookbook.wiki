@@ -51,7 +51,7 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
 6. Download the [arcgis-3.7.0-cookbooks.zip](https://github.com/Esri/arcgis-cookbook/releases/tag/v3.7.0) archive to the machine.
 7. Extract the contents of the cookbook zip file to `C:\cinc`. The final folder structure should be `C:\cinc\cookbooks`, `C:\cinc\templates`, etc.
 8. Copy file `C:\cinc\templates\arcgis-enterprise-base\10.9\windows\arcgis-enterprise-primary.json` to `C:\cinc`.
-9. Edit the `arcgis-enterprise-primary.json` file in a text editor.
+9. Edit the `arcgis-enterprise-primary.json` file in a text editor. Values in the JSON files must be JSON-escaped.
    * arcgis.run_as_password - Change to the password of the 'arcgis' Windows user account.
    * arcgis.server.private_url - Change to the ArcGIS Server URL that will be used as the hosting server's admin URL.
    * arcgis.server.web_context_url - Change to the ArcGIS Server web context URL that will be used for the hosting server's services URL. If you are using a reverse proxy, set this property to reverse proxy URL.
