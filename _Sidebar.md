@@ -7,6 +7,7 @@
 > #### [Deploy a base ArcGIS-Enterprise deployment on a single machine](Deploy-a-base-ArcGIS-Enterprise-deployment-on-a-single-machine)
 > #### [Automate a multi machine ArcGIS Enterprise deployment on Windows using Chef Server](Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Windows-using-Chef-Server)
 > #### [Automate a multi machine ArcGIS Enterprise deployment on Linux using Chef Server](Automate-a-multi-machine-ArcGIS-Enterprise-deployment-on-Linux-using-Chef-Server)
+> #### [Upgrade an existing single machine base ArcGIS Enterprise deployment](Upgrade-an-existing-single-machine-base-ArcGIS-Enterprise-deployment)
 
 </details>
 
