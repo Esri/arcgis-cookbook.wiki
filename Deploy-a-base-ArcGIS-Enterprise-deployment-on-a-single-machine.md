@@ -1,6 +1,6 @@
 This workflow demonstrates how to deploy [base ArcGIS Enterprise](https://enterprise.arcgis.com/en/get-started/latest/windows/base-arcgis-enterprise-deployment.htm) 10.9 on a single machine using the [arcgis-enterprise-base](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-enterprise-base/10.9) deployment template. 
 
-The workflow will:
+**The workflow will:**
 
 1. Install Portal for ArcGIS and authorize it. Create the Initial Administrative Account.
 2. Install Portal for ArcGIS Web Styles.
@@ -10,11 +10,11 @@ The workflow will:
 3. Import the CA-issued certificate if it's defined, or generate a self-signed certificate for the web server.
 4. Install and configure ArcGIS Web Adaptor for ArcGIS Server.
 7. Install ArcGIS Data Store and register it as a relational and tile cache store with ArcGIS Server.
-8. Federate ArcGIS Server with Portal as the hosting server.
+8. Federate the ArcGIS Server site with the portal and configure the site as the hosting server.
 
 ## Prerequisites:
 
-Supported Platforms:
+**Supported Platforms:**
 * Windows
   - Windows Server 2016 Standard and Datacenter
   - Windows Server 2019 Standard and Datacenter
@@ -26,7 +26,7 @@ Supported Platforms:
   - CentOS Linux 7
   - CentOS Linux 8
 
-Before setting up the deployment, you'll need to have obtained:
+**Before setting up the deployment, you'll need to have obtained:**
 * ArcGIS Enterprise 10.9 setups from [My Esri](https://my.esri.com).
 * ArcGIS Enterprise 10.9 authorization files. Make sure to use the correct authorization file for different products. 
 * A domain name for your web site
@@ -34,7 +34,7 @@ Before setting up the deployment, you'll need to have obtained:
 
 This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" distribution of the open source software of [Chef Software Inc](https://www.chef.io/).
 
-> The deployment templates require ArcGIS setup archives to install ArcGIS applications. The setup archives must be located in a local or shared ArcGIS Software Repository directory specified by the arcgis.repository.archives attribute. Before running the setups, the setup archives are extracted into a local directory specified using the arcgis.repository.setups attribute.   
+> Note: The deployment templates require ArcGIS setup archives to install ArcGIS applications. The setup archives must be located in a local or shared ArcGIS Software Repository directory specified by the arcgis.repository.archives attribute. Before running the setups, the setup archives are extracted into a local directory specified using the arcgis.repository.setups attribute.   
 
 ## On Windows
 
@@ -81,7 +81,7 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
 
 ## On Linux
 
-> Your machine needs to allow running sudo to execute commands without a password. On some Linux distributions, sudo is configured to require a tty as a default configuration. This is usually set in `/etc/sudoers` with the entry of `Defaults requiretty`. You can either change the entry to `Defaults !requiretty` in the `/etc/sudoers` file or change this configuration for certain users, groups, or commands. RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
+> Note: Your machine needs to allow running sudo to execute commands without a password. On some Linux distributions, sudo is configured to require a tty as a default configuration. This is usually set in `/etc/sudoers` with the entry of `Defaults requiretty`. You can either change the entry to `Defaults !requiretty` in the `/etc/sudoers` file or change this configuration for certain users, groups, or commands. RedHat will remove this default setting, as mentioned in https://bugzilla.redhat.com/show_bug.cgi?id=1020147.
 
 1. Create directory `/opt/software/archives` and copy the following ArcGIS Enterprise 10.9 setup archives to that directory:
    * ArcGIS_DataStore_Linux_109_177887.tar.gz
@@ -126,6 +126,6 @@ This workflow uses [CINC Client](https://cinc.sh/). CINC is a "Free-as-in-Beer" 
 
 ---
 
-After the cinc-client run is completed, Portal for ArcGIS and ArcGIS Server will be available at `https://<domain name>/portal` and `https://<domain name>/server` URLs respectively.
+After the cinc-client run completes, Portal for ArcGIS and ArcGIS Server will be available at `https://<domain name>/portal` and `https://<domain name>/server` URLs respectively.
 
-> See [ArcGIS Enterprise Chef Deployment Templates](https://github.com/Esri/arcgis-cookbook/wiki/ArcGIS-Enterprise-Chef-Deployment-Templates) for more information about deployment templates.
+> Note: See [ArcGIS Enterprise Chef Deployment Templates](https://github.com/Esri/arcgis-cookbook/wiki/ArcGIS-Enterprise-Chef-Deployment-Templates) for more information about deployment templates.
