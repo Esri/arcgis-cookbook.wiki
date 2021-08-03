@@ -55,8 +55,8 @@ If you don’t have a Chef workstation set up, the following steps can be used t
 * On the Chef Workstation machine, unzip the starter kit ```starter-kit.zip``` 
 * After unzipping, the path should be ```C:\chef-repo```.
 
-##### 4. Configure your SSH key: 
-* Copy your SSH key and paste it inside folder ```C:\chef-repo\.chef```.
+##### 4. Configure your encryption key: 
+* Copy your encryption key (.pem file) and paste it inside folder ```C:\chef-repo\.chef```.
 
 ##### 6. Start the CW PowerShell console.
 
@@ -99,10 +99,10 @@ Open the file in a text editor like Notepad++. The file has a number of sample v
 ## Install Base ArcGIS Enterprise (baseenterprise node)
 
 ##### 1. Bootstrap the base ArcGIS Enterprise node (Machine 2). 
-A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME2 with system/host name of your Machine 2. The --bootstrap-version parameter allows you to state the version of the Chef Client you want to use; recommended versions can be found in the [Esri-cookbooks-and-Chef-Infra-client-version-compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) wiki page. 
+A bootstrap is a process that installs the chef-client on a target system so that it can run as a chef-client and communicate with a Chef server. Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME2 with system/host name of your Machine 2. The `--bootstrap-version` parameter allows you to state the version of the Chef Client you want to use; recommended versions can be found in the [Esri-cookbooks-and-Chef-Infra-client-version-compatibility](https://github.com/Esri/arcgis-cookbook/wiki/Esri-cookbooks-and-Chef-Infra-client-version-compatibility) wiki page. For the `--secret-file` parameter define the path to the file that contains the encryption key (.pem file) that is included in your Hosted Chef Server Starter Kit. 
 
    ```
-   knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+   knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 2. _password_ refers to the password of your Windows administrator user.
@@ -140,7 +140,7 @@ Update values for nodes like REPOMACHINE, yourdomainname, file paths, user names
 Replace _username_ and _password_ in the command below with those specific to your deployment. Replace HOSTNAME3 with system/host name of Machine 3.  
 
    ```
-   knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+   knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
   ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 3. _password_ refers to the password of your Windows administrator user.
@@ -179,7 +179,7 @@ Most organizations probably already have a file server in place. If you do, then
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME4 with system/host name of Machine 4.  
 
    ```
-   knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+   knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
@@ -218,7 +218,7 @@ After the Chef run finishes, a file server is configured on Machine 4, as depict
 Replace _username_ and _password_ in command below with those specific to your deployment. Replace HOSTNAME5 with system/host name of Machine 5.  
 
    ```
-  knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+  knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
    ```
 
 _username_ refers to the local or domain Windows administrator user available on Machine 4. _password_ refers to the password of your Windows administrator user.
@@ -288,10 +288,10 @@ The above workflow was designed to make the deployment process easier to underst
 A sample PowerShell script would be:
 
 ```
-knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
-knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
-knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
-knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/encrypted_data_bag_secret" --chef-license accept
+knife bootstrap -o winrm HOSTNAME2 -U 'username' -P 'password' --node-name baseenterprise --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
+knife bootstrap -o winrm HOSTNAME3 -U 'username' -P 'password' --node-name bds --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
+knife bootstrap -o winrm HOSTNAME4 -U 'username' -P 'password' --node-name fileserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
+knife bootstrap -o winrm HOSTNAME5 -U 'username' -P 'password' --node-name gaserver --bootstrap-version '15.14.0' --secret-file "C:/chef-repo/.chef/your-chef-server-encryption-key-file.pem" --chef-license accept
 
 knife upload roles\baseenterprise.json
 knife upload roles\bds.json
