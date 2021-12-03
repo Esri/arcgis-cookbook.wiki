@@ -4,6 +4,25 @@ Brief descriptions of arcgis-geoevent cookbook recipes along with cookbook attri
 
 Some cookbook attributes are not used directly by the recipes but used to set the default values for other attributes. For example, node['arcgis']['version'] attribute affects default values of node['arcgis']['...']['product_code'] attributes.
 
+### admin_reset
+Administratively resets GeoEvent Server.
+
+Attributes used by the recipe:
+```JSON
+{
+    "arcgis": {
+        "version": "10.9.1",
+        "run_as_user": "arcgis",
+        "server": {
+            "install_dir": "C:\\Program Files\\ArcGIS\\Server"
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-geoevent::admin_reset]"
+    ]
+}
+```
+
 ### default
 Installs and configures ArcGIS GeoEvent Server.
 
