@@ -207,7 +207,7 @@ Attributes used by the recipe:
       "is_hosting": false
     },
     "portal": {
-      "wa_url": "https://domain.com/portal",
+      "private_url": "https://portal.domain.com:7443/arcgis",
       "admin_username": "admin",
       "admin_password": "changeit"
     }
@@ -236,7 +236,7 @@ Attributes used by the recipe:
       "is_hosting": false
     },
     "portal": {
-      "wa_url": "https://domain.com/portal",
+      "private_url": "https://portal.domain.com:7443/arcgis",
       "admin_username": "admin",
       "admin_password": "changeit"
     }
@@ -266,7 +266,7 @@ Attributes used by the recipe:
       "is_hosting": false
     },
     "portal": {
-      "wa_url": "https://domain.com/portal",
+      "private_url": "https://portal.domain.com:7443/arcgis",
       "admin_username": "admin",
       "admin_password": "changeit"
     }
@@ -388,10 +388,11 @@ Attributes used by the recipe:
       "is_hosting": true
     },
     "portal": {
-      "domain_name": "domain.com",
-      "wa_url": "https://domain.com/portal",
+      "private_url": "https://portal.domain.com:7443/arcgis",
       "admin_username": "admin",
-      "admin_password": "changeit"
+      "admin_password": "changeit",
+      "root_cert": "",
+      "root_cert_alias"
     }
   },
   "run_list": [
@@ -631,7 +632,7 @@ Attributes used by the recipe:
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "portal": {
-      "domain_name": "domain.com",
+      "domain_name": "portal.domain.com",
       "setup": "C:\\ArcGIS\\10.9\\Setups\\Portal\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
       "authorization_file": "C:\\ArcGIS\\10.9\\Authorization_Files\\portal.json",
@@ -649,8 +650,8 @@ Attributes used by the recipe:
       "content_store_connection_string": "C:\\arcgisportal\\content",
       "object_store": null,
       "url": "https://localhost:7443/arcgis",
-      "private_url": "https://domain.com:7443/arcgis",
-      "web_context_url": "https://domain.com/portal",
+      "private_url": "https://portal.domain.com:7443/arcgis",
+      "web_context_url": "https://portal.domain.com/portal",
       "admin_username": "admin",
       "admin_password": "changeit",
       "admin_email":"admin@domain.com",
@@ -660,7 +661,7 @@ Attributes used by the recipe:
       "security_question_answer":"bacon",
       "keystore_file": "C:\\domain_com.pfx",
       "keystore_password": "test",
-      "cert_alias": "domain.com",
+      "cert_alias": "portal.domain.com",
       "root_cert": "",
       "root_cert_alias": "",
       "upgrade_backup": true,
@@ -1168,6 +1169,28 @@ Attributes used by the recipe:
 ```
 
 `node['arcgis']['run_as_password']` attribute is not required on Linux.
+
+### unfederate_server
+Unfederates server from portal.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "server": {
+      "web_context_url": "https://domain.com/server"
+    },
+    "portal": {
+      "private_url": "https://portal.domain.com:7443/arcgis",
+      "admin_username": "admin",
+      "admin_password": "changeit"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::unfederate_server]"
+  ]
+}
+```
 
 ### unregister_machine
 Unregisters the local machine from the ArcGIS Server's site.
