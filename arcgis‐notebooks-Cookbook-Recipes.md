@@ -32,9 +32,11 @@ Attributes used by the recipe:
 {
     "arcgis": {
         "portal": {
-            "wa_url": "https://portal.domain.com/portal",
+            "private_url": "https://portal.domain.com:7443/arcgis",
             "admin_username": "admin",
-            "admin_password": "admin123"
+            "admin_password": "admin123",
+            "root_cert": "",
+            "root_cert_alias": ""
         },
         "notebook_server": {
             "web_context_url": "https://domain.com/notebooks",
@@ -279,5 +281,24 @@ Attributes used by the recipe:
     "run_list": [
         "recipe[arcgis-notebooks::uninstall_server_wa]"
     ]
+}
+```
+
+### unregister_server_wa
+Unregisters all ArcGIS Web Adaptors from ArcGIS Notebook Server Site.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "notebook_server": {
+      "url": "https://hostname:11443/arcgis",
+      "admin_username": "siteadmin",
+      "admin_password": "change.it"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-notebooks::unregister_server_wa]"
+  ]
 }
 ```
