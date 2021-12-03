@@ -44,6 +44,22 @@ Attributes used by the recipe:
 }
 ```
 
+### ms_dotnet
+Installs Microsoft .Net Framework (may require a machine reboot after chef run completes).
+
+Attributes used by the recipe:
+```JSON
+{
+  "ms_dotnet": {
+    "version": "4.8",
+    "setup": "C:\\Software\\Archives\\ndp48-x86-x64-allos-enu.exe"
+  },
+  "run_list": [
+    "recipe[arcgis-pro::ms_dotnet]"
+  ]
+}
+```
+
 ### uninstall
 Uninstalls ArcGIS Pro of the specified version.
 
