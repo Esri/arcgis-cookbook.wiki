@@ -1171,7 +1171,9 @@ Attributes used by the recipe:
 `node['arcgis']['run_as_password']` attribute is not required on Linux.
 
 ### unfederate_server
-Unfederates server from portal.
+Unfederates an ArcGIS Server from Portal for ArcGIS.
+
+> Caution: Unfederating a server site has several significant consequences and should not be done as part of routine troubleshooting. It is an act that is not easily undone and may have irreversible consequences. Only unfederate a site if you have a clear understanding of the impact. See [Administer a federated server](https://enterprise.arcgis.com/en/portal/latest/administer/windows/administer-a-federated-server.htm) for more details.
 
 Attributes used by the recipe:
 ```JSON
