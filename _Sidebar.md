@@ -16,6 +16,19 @@
 <details>
 <summary>Click to Expand</summary>
 
+> #### 10.9.1
+>
+> #### [arcgis-datastore](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-datastore/10.9.1)
+> #### [arcgis-egdb](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-egdb/10.9.1)
+> #### [arcgis-enterprise](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-enterprise-base/10.9.1)
+> #### [arcgis-geoevent-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-geoevent-server/10.9.1)
+> #### [arcgis-mission-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-mission-server/10.9.1)
+> #### [arcgis-notebook-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-notebook-server/10.9.1)
+> #### [arcgis-portal](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-portal/10.9.1)
+> #### [arcgis-server](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-server/10.9.1)
+> #### [arcgis-workflow-manager](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-workflow-manager/10.9.1)
+> #### [arcgis-webadaptor](https://github.com/Esri/arcgis-cookbook/tree/master/templates/arcgis-webadaptor/10.9.1)
+
 >
 > #### 10.9
 >
@@ -45,6 +58,7 @@
 > #### [arcgis-repository](https://github.com/Esri/arcgis-cookbook/wiki/arcgis%E2%80%90repository-Cookbook-Recipes)
 > #### [esri-iis](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90iis-Cookbook-Recipes)
 > #### [esri-tomcat](https://github.com/Esri/arcgis-cookbook/wiki/esri%E2%80%90tomcat-Cookbook-Recipes)
+> #### [arcgis-workflow-manager](arcgis‐workflow‐manager-Cookbook-Recipes)
 
 </details>
 
