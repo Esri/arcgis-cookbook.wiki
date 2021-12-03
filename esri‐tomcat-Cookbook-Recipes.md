@@ -93,6 +93,7 @@ Installs Apache Tomcat application server.
 Configures port forwarding (80 to 8080 and 443 to 8443) using iptables.
 
 ```JSON
+{
   "run_list" : [
     "recipe[esri-tomcat::iptables]"
   ]
