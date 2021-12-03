@@ -18,9 +18,11 @@ Attributes used by the recipe:
 {
     "arcgis": {
         "portal": {
-            "wa_url": "https://portal.domain.com/portal",
+            "private_url": "https://portal.domain.com:7443/arcgis",
             "admin_username": "admin",
-            "admin_password": "admin123"
+            "admin_password": "admin123",
+            "root_cert": "",
+            "root_cert_alias": ""
         },
         "mission_server": {
             "web_context_url": "https://domain.com/mission",
@@ -229,5 +231,24 @@ Attributes used by the recipe:
     "run_list": [
         "recipe[arcgis-mission::uninstall_server_wa]"
     ]
+}
+```
+
+### unregister_server_wa
+Unregisters all ArcGIS Web Adaptors from ArcGIS Mission Server Site.
+
+Attributes used by the recipe:
+```JSON
+{
+  "arcgis": {
+    "mission_server": {
+      "url": "https://hostname:20443/arcgis",
+      "admin_username": "siteadmin",
+      "admin_password": "change.it"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-mission::unregister_server_wa]"
+  ]
 }
 ```
