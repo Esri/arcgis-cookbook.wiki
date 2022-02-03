@@ -49,6 +49,9 @@ Attributes used by the recipe:
       "admin_username": "admin",
       "admin_password": "changeit"
     },
+    "misc": {
+      "scripts_dir": "C:\\Chef\\misc_scripts"
+    },
     "datasources":{
       "block_data_copy":true,
       "folders":[
