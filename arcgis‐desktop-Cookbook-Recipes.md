@@ -1,1 +1,1 @@
-Descriptions of arcgis-desktop cookbook recipes along with cookbook attributes has been moved to https://esri.github.io/arcgis-cookbook/cookbooks/arcgis-desktop/4.0.0.html
+Descriptions of arcgis-desktop cookbook recipes and attributes has been moved to https://esri.github.io/arcgis-cookbook/cookbooks/arcgis-desktop/4.0.0.html
